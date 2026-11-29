@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#084bd1" />
   <meta name="description" content="가톨릭대학교 캠퍼스 안내 지도. 지도에서 건물을 선택하고 층별 도면을 확인하세요." />
   <title>가대 ZIP | 캠퍼스 안내</title>
-  <link rel="stylesheet" href="./styles.css?v=6" />
-<script src="./app.js?v=6" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=7" />
+<script src="./app.js?v=7" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -38,7 +38,13 @@
           </div>
         </div>
         <section class="shortcut-panel" aria-label="캠퍼스 지름길">
-          <div id="shortcut-summary" hidden><strong id="shortcut-current"></strong><p id="shortcut-status" role="status"></p><div class="shortcut-actions"><button type="button" id="shortcut-replay">다시 보기</button><button type="button" id="shortcut-clear">경로 지우기</button></div></div>
+          <div id="shortcut-summary" hidden><strong id="shortcut-current"></strong><p id="shortcut-status" role="status"></p>
+            <section id="shortcut-guide" class="shortcut-guide" aria-label="단계별 길 안내" hidden>
+              <ol id="shortcut-guide-steps" class="shortcut-guide-steps"></ol>
+              <article class="shortcut-guide-step" aria-live="polite"><div><span id="shortcut-guide-count" class="shortcut-guide-count"></span><h4 id="shortcut-guide-title"></h4><p id="shortcut-guide-desc"></p></div><img id="shortcut-guide-diagram" class="shortcut-guide-diagram" alt="" /></article>
+              <div id="shortcut-guide-tip" class="shortcut-guide-tip" hidden><strong>가대ZIP 냥이의 한마디!</strong><p id="shortcut-guide-tip-text"></p></div>
+            </section>
+            <div class="shortcut-actions"><button type="button" id="shortcut-guide-toggle" aria-controls="shortcut-guide" aria-expanded="true" hidden>안내 접기</button><button type="button" id="shortcut-replay">다시 보기</button><button type="button" id="shortcut-clear">경로 지우기</button></div></div>
           <div id="shortcut-card" class="shortcut-card">
             <span class="overline">CAMPUS SHORTCUT</span>
             <h3 class="shortcut-card-title">캠퍼스 지름길 안내</h3>
