@@ -703,7 +703,8 @@ const shortcutRoutes = [
         38.475,
         46.721
       ]
-    ]
+    ],
+    "stops": [5,15]
   },
   {
     "id": "n-fast",
@@ -774,7 +775,8 @@ const shortcutRoutes = [
         38.007,
         46.46
       ]
-    ]
+    ],
+    "stops": []
   },
   {
     "id": "l-easy",
@@ -901,7 +903,8 @@ const shortcutRoutes = [
         62.334,
         28.501
       ]
-    ]
+    ],
+    "stops": [4,15]
   },
   {
     "id": "l-fast",
@@ -984,7 +987,8 @@ const shortcutRoutes = [
         62.809,
         28.721
       ]
-    ]
+    ],
+    "stops": []
   },
   {
     "id": "np-easy",
@@ -1155,7 +1159,8 @@ const shortcutRoutes = [
         68.496,
         20.613
       ]
-    ]
+    ],
+    "stops": [5,15]
   },
   {
     "id": "np-fast",
@@ -1326,13 +1331,15 @@ const shortcutRoutes = [
         68.407,
         20.613
       ]
-    ]
+    ],
+    "stops": []
   }
 ];
 const shortcutDialog = document.querySelector('#shortcut-dialog');
 const shortcutLayer = document.querySelector('#shortcut-layer');
 const shortcutLine = document.querySelector('#shortcut-line');
 const shortcutMarkers = document.querySelector('#shortcut-markers');
+const shortcutNote = document.querySelector('#shortcut-note');
 const shortcutSummary = document.querySelector('#shortcut-summary');
 const shortcutStatus = document.querySelector('#shortcut-status');
 const shortcutStage = document.querySelector('#map-stage');
@@ -1355,7 +1362,7 @@ function clearShortcut() {
   walkingCat.classList.remove('shortcut-walking','is-moving','shortcut-mascot-active');
   shortcutCatImage.src=originalCatSrc; shortcutOutline.removeAttribute('points');
   shortcutLine.removeAttribute('points'); shortcutMarkers.replaceChildren();
-  shortcutSummary.hidden = true;
+  shortcutNote.hidden = true; shortcutSummary.hidden = true;
 }
 function playShortcut(route) {
   clearShortcut();
@@ -1369,6 +1376,7 @@ function playShortcut(route) {
   shortcutStatus.textContent='고양이가 경로를 안내하고 있어요.';
   shortcutLayer.dataset.type=route.type;
   shortcutMarkers.dataset.type=route.type;
+  shortcutNote.dataset.type=route.type;
   shortcutLine.setAttribute('points',route.points.map(p=>p.join(',')).join(' '));
   shortcutOutline.setAttribute('points',shortcutLine.getAttribute('points'));
   // Endpoints live in HTML (not the stretched SVG) so they stay true circles.
@@ -1378,20 +1386,23 @@ function playShortcut(route) {
   walkingCat.classList.add('shortcut-walking');
   setShortcutCat(...route.points[0]);
   shortcutStage.scrollIntoView({block:'start',behavior:reduceMotion.matches?'instant':'smooth'});
-  function finish(){walkingCat.classList.remove('is-moving');shortcutStatus.textContent=`${name} 도착!`;shortcutFrame=0;}
+  function finish(){walkingCat.classList.remove('is-moving');shortcutNote.hidden=true;shortcutStatus.textContent=`${name} 도착!`;shortcutFrame=0;}
   if(reduceMotion.matches){setShortcutCat(...route.points.at(-1));finish();return;}
   walkingCat.classList.add('is-moving');
   const pts=route.points, rect=shortcutStage.getBoundingClientRect();
   const ratio=rect.height/Math.max(1,rect.width);
-  let segment=0,start=null;
+  let segment=0,start=null,pauseUntil=0;
   function tick(now){
     if(activeShortcut!==route)return;
-    if(start===null)start=now;
+    if(now<pauseUntil){shortcutFrame=requestAnimationFrame(tick);return;}
+    if(start===null){start=now;shortcutNote.hidden=true;walkingCat.classList.add('is-moving');}
     const a=pts[segment],b=pts[segment+1];
     const duration=Math.max(40,Math.hypot(b[0]-a[0],(b[1]-a[1])*ratio)*65);
     const f=Math.min(1,(now-start)/duration);
     setShortcutCat(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f);
-    if(f===1){segment++;start=null;if(segment===pts.length-1){finish();return;}}
+    if(f===1){segment++;start=null;if(segment===pts.length-1){finish();return;}
+      if(route.stops.includes(segment)){pauseUntil=now+1000;walkingCat.classList.remove('is-moving');shortcutNote.textContent='엘리베이터 이용';shortcutNote.style.left=`${b[0]}%`;shortcutNote.style.top=`${b[1]}%`;shortcutNote.hidden=false;}
+    }
     shortcutFrame=requestAnimationFrame(tick);
   }
   shortcutFrame=requestAnimationFrame(tick);
