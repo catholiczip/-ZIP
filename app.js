@@ -1446,6 +1446,8 @@ const shortcutSummary = document.querySelector('#shortcut-summary');
 const shortcutStatus = document.querySelector('#shortcut-status');
 const shortcutStage = document.querySelector('#map-stage');
 const shortcutTypeLabel = { fast: '빠른 길', easy: '편한 길' };
+// Shortcut walking pace: milliseconds per 1% of map distance. Larger = slower cat.
+const SHORTCUT_MS_PER_MAP_PERCENT = 130;
 let activeShortcut = null, shortcutFrame = 0;
 const shortcutOutline = document.querySelector('#shortcut-outline');
 const shortcutCatImage = walkingCat.querySelector('img');
@@ -1502,7 +1504,7 @@ function playShortcut(route) {
     if(now<pauseUntil){shortcutFrame=requestAnimationFrame(tick);return;}
     if(start===null){start=now;shortcutNote.hidden=true;walkingCat.classList.add('is-moving');}
     const a=pts[segment],b=pts[segment+1];
-    const duration=Math.max(40,Math.hypot(b[0]-a[0],(b[1]-a[1])*ratio)*65);
+    const duration=Math.max(40,Math.hypot(b[0]-a[0],(b[1]-a[1])*ratio)*SHORTCUT_MS_PER_MAP_PERCENT);
     const f=Math.min(1,(now-start)/duration);
     setShortcutCat(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f);
     if(f===1){segment++;start=null;reachGuidePoint(segment);if(segment===pts.length-1){finish();return;}
