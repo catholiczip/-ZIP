@@ -370,7 +370,6 @@ dialog.addEventListener('close', clearTempPreview);
 const facilityCategories = {
   cafe: { title: '카페', items: [
   {
-  {
     "name": "매머드 익스프레스",
     "location": "학교 정문 앞",
     "hours": "학기 중 08:00~20:00\n\u3000\u3000\u3000\u3000\u3000라스트오더 19:30\n\u3000\u3000\u3000\u3000\u3000방학 중 주말 09:00~18:00\n\u3000\u3000\u3000\u3000\u3000라스트오더 17:30",
