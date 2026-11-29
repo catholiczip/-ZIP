@@ -398,6 +398,7 @@ const facilityCategories = {
     "hours": "월요일~토요일 08:00~18:00\n\u3000\u3000\u3000\u3000\u3000라스트오더 17:30\n\u3000\u3000\u3000\u3000\u3000일요일 휴무",
     "image": "./assets/facilities/paul-bassett-student.webp"
   },
+  {
     "name": "카페드림 (café dream)",
     "location": "중앙도서관 2층",
     "image": "./assets/facilities/cafe-dream.webp"
