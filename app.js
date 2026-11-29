@@ -1372,7 +1372,7 @@ function playShortcut(route) {
   const name = buildings.find(b=>b.id===route.buildingId).alias;
   const type = shortcutTypeLabel[route.type];
   shortcutSummary.hidden=false;
-  document.querySelector('#shortcut-current').textContent=`정문 → ${name} · ${type}`;
+  document.querySelector('#shortcut-current').textContent=`정문 → ${name} ( ${type} )`;
   shortcutStatus.textContent='고양이가 경로를 안내하고 있어요.';
   shortcutLayer.dataset.type=route.type;
   shortcutMarkers.dataset.type=route.type;
