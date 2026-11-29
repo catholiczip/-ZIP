@@ -429,13 +429,63 @@ const facilityCategories = {
   'cup-return': { title: '다회용컵 반납함', items: [
   {
     "name": "김수환관 (K관)",
+    "location": "매머드커피 앞",
+    "image": "./assets/facilities/cup-return-17.webp"
+  },
+  {
+    "name": "김수환관 (K관)",
+    "location": "1층 카페멘사 내부",
+    "image": "./assets/facilities/cup-return-20.webp"
+  }, 
+  {
+    "name": "김수환관 (K관)",
     "location": "1층 카페멘사 출입구 옆",
     "image": "./assets/facilities/cup-return-01.webp"
   },
   {
-    "name": "학생미래인재관 (B관)",
-    "location": "2층 부온프란조 식당 옆",
-    "image": "./assets/facilities/cup-return-02.webp"
+    "name": "김수환관 (K관)",
+    "location": "2층 흡연실 출입구 옆",
+    "image": "./assets/facilities/cup-return-18.webp"
+  },
+  {
+    "name": "김수환관 (K관)",
+    "location": "2층 인커라 방면 엘리베이터 옆",
+    "image": "./assets/facilities/cup-return-19.webp"
+  },
+  {
+    "name": "스테파노관",
+    "location": "기숙사 출입구 앞",
+    "image": "./assets/facilities/cup-return-09.webp"
+  },
+  {
+    "name": "스테파노관",
+    "location": "기숙사 안내데스크 옆",
+    "image": "./assets/facilities/cup-return-10.webp"
+  },
+  {
+    "name": "안드레아관",
+    "location": "카페 클럽 1847 맞은편",
+    "image": "./assets/facilities/cup-return-08.webp"
+  },
+  {
+    "name": "니콜스관 (N관)",
+    "location": "1층 남자화장실 앞",
+    "image": "./assets/facilities/cup-return-16.webp"
+  },
+  {
+    "name": "니콜스관 (N관)",
+    "location": "4층 카페하랑 맞은편 휴게공간",
+    "image": "./assets/facilities/cup-return-14.webp"
+  },
+  {
+    "name": "니콜스관 (N관)",
+    "location": "4층 여자화장실 옆",
+    "image": "./assets/facilities/cup-return-15.webp"
+  },
+  {
+    "name": "다솔관 (D관)",
+    "location": "2층 정문 출입구 앞",
+    "image": "./assets/facilities/cup-return-13.webp"
   },
   {
     "name": "학생미래인재관 (B관)",
@@ -443,9 +493,14 @@ const facilityCategories = {
     "image": "./assets/facilities/cup-return-03.webp"
   },
   {
-    "name": "콘서트홀 (CH관)",
-    "location": "1층 CH108 음악과 학과사무실 옆",
-    "image": "./assets/facilities/cup-return-04.webp"
+    "name": "학생미래인재관 (B관)",
+    "location": "2층 부온프란조 식당 옆",
+    "image": "./assets/facilities/cup-return-02.webp"
+  },
+  {
+    "name": "미카엘관",
+    "location": "1층 우리은행 ATM 옆",
+    "image": "./assets/facilities/cup-return-12.webp"
   },
   {
     "name": "중앙도서관 (베리타스관)",
@@ -463,70 +518,15 @@ const facilityCategories = {
     "image": "./assets/facilities/cup-return-07.webp"
   },
   {
-    "name": "안드레아관",
-    "location": "카페 클럽 1847 맞은편",
-    "image": "./assets/facilities/cup-return-08.webp"
-  },
-  {
-    "name": "스테파노관",
-    "location": "기숙사 출입구 앞",
-    "image": "./assets/facilities/cup-return-09.webp"
-  },
-  {
-    "name": "스테파노관",
-    "location": "기숙사 안내데스크 옆",
-    "image": "./assets/facilities/cup-return-10.webp"
+    "name": "콘서트홀 (CH관)",
+    "location": "1층 CH108 음악과 학과사무실 옆",
+    "image": "./assets/facilities/cup-return-04.webp"
   },
   {
     "name": "성심관 (SH관)",
     "location": "2층 엘리베이터 맞은편",
     "image": "./assets/facilities/cup-return-11.webp"
-  },
-  {
-    "name": "미카엘관",
-    "location": "1층 우리은행 ATM 옆",
-    "image": "./assets/facilities/cup-return-12.webp"
-  },
-  {
-    "name": "다솔관 (D관)",
-    "location": "2층 정문 출입구 앞",
-    "image": "./assets/facilities/cup-return-13.webp"
-  },
-  {
-    "name": "니콜스관 (N관)",
-    "location": "4층 카페하랑 맞은편 휴게공간",
-    "image": "./assets/facilities/cup-return-14.webp"
-  },
-  {
-    "name": "니콜스관 (N관)",
-    "location": "4층 여자화장실 옆",
-    "image": "./assets/facilities/cup-return-15.webp"
-  },
-  {
-    "name": "니콜스관 (N관)",
-    "location": "1층 남자화장실 앞",
-    "image": "./assets/facilities/cup-return-16.webp"
-  },
-  {
-    "name": "김수환관 (K관)",
-    "location": "매머드커피 앞",
-    "image": "./assets/facilities/cup-return-17.webp"
-  },
-  {
-    "name": "김수환관 (K관)",
-    "location": "2층 흡연실 출입구 옆",
-    "image": "./assets/facilities/cup-return-18.webp"
-  },
-  {
-    "name": "김수환관 (K관)",
-    "location": "2층 인커라 방면 엘리베이터 옆",
-    "image": "./assets/facilities/cup-return-19.webp"
-  },
-  {
-    "name": "김수환관 (K관)",
-    "location": "1층 카페멘사 내부",
-    "image": "./assets/facilities/cup-return-20.webp"
-  }
+  }  
 ] },
   convenience: { title: '편의점', items: [
   {
