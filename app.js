@@ -682,29 +682,9 @@ const shortcutRoutes = [
       [
         32.077,
         47.815
-      ],
-      [
-        35.408,
-        48.362
-      ],
-      [
-        36.897,
-        49.03
-      ],
-      [
-        36.985,
-        49.942
-      ],
-      [
-        38.124,
-        49.942
-      ],
-      [
-        38.475,
-        46.721
       ]
     ],
-    "stops": [5,15]
+    "stops": [5]
   },
   {
     "id": "n-fast",
@@ -762,18 +742,6 @@ const shortcutRoutes = [
       [
         33.686,
         48.355
-      ],
-      [
-        36.772,
-        48.416
-      ],
-      [
-        37.743,
-        47.927
-      ],
-      [
-        38.007,
-        46.46
       ]
     ],
     "stops": []
@@ -1332,9 +1300,143 @@ const shortcutRoutes = [
         20.613
       ]
     ],
-    "stops": []
+    "stops": [15]
   }
 ];
+// Step guides shown while the cat walks a shortcut.
+// Contract: keyed by shortcutRoutes[].id. Each step becomes current when the cat reaches point index `from`
+// of that route; the first step starts at 0 and `from` values increase. `tip` appears on arrival.
+const shortcutGuides = {
+  "n-easy": {
+    "tip": "계단을 이용하지 않고\n엘리베이터와 외부 도로를 따라 이동하는 편한 길이에요!",
+    "steps": [
+      { "from": 0, "title": "정문에서 김수환관으로", "description": "정문으로 들어와 김수환관(K관) 1층으로 이동해요.", "diagram": "./assets/shortcuts/guide/n-easy-1.webp" },
+      { "from": 5, "title": "엘리베이터로 4층까지", "description": "김수환관 1층에서 엘리베이터를 타고 4층에서 내려요.", "diagram": "./assets/shortcuts/guide/n-easy-2.webp" },
+      { "from": 6, "title": "외부 길을 따라 니콜스관으로", "description": "김수환관 4층에서 밖으로 나와 표시된 길을 따라 니콜스관(N관)으로 이동해요.", "diagram": "./assets/shortcuts/guide/n-easy-3.webp" }
+    ]
+  },
+  "n-fast": {
+    "tip": "신데렐라 계단을 다 오르면\n안드레아 기숙사와 니콜스관 사이 길로 가요!",
+    "steps": [
+      { "from": 0, "title": "정문에서 김수환관으로", "description": "정문으로 들어와 김수환관(K관)을 향해 걸어가요. 건물 중간에 있는 신데렐라 계단 쪽으로 가요.", "diagram": "./assets/shortcuts/guide/n-fast-1.webp" },
+      { "from": 5, "title": "신데렐라 계단 오르기", "description": "김수환관 중간의 신데렐라 계단을 끝까지 올라가요. 계단 위에서 안드레아 기숙사 옆길로 이어져요.", "diagram": "./assets/shortcuts/guide/n-fast-2.webp" },
+      { "from": 7, "title": "기숙사 옆길로 니콜스관까지", "description": "안드레아 기숙사를 오른쪽에 두고 걸어요. 기숙사 모퉁이에서 오른쪽으로 돌아 두 건물 사이 길을 따라가요. 왼쪽으로 꺾으면 니콜스관에 도착해요.", "diagram": "./assets/shortcuts/guide/n-fast-3.webp" }
+    ]
+  },
+  "l-easy": {
+    "tip": "김수환관과 마리아관에서 한 번씩,\n엘리베이터를 두 번 타는 길이에요!",
+    "steps": [
+      { "from": 0, "title": "정문에서 김수환관으로", "description": "정문으로 들어와 김수환관(K관) 1층에서 엘리베이터를 타고 4층으로 올라가요.", "diagram": "./assets/shortcuts/guide/l-easy-1.webp" },
+      { "from": 4, "title": "김수환관 4층에서 마리아관 1층으로", "description": "밖으로 나와 안드레아 기숙사 옆길을 따라 마리아관(M관) 1층으로 들어가요.", "diagram": "./assets/shortcuts/guide/l-easy-2.webp" },
+      { "from": 15, "title": "마리아관 4층 연결통로", "description": "마리아관 1층에서 엘리베이터를 타고 4층으로 올라가요. 연결통로를 건너면 니콜스관(N관) 4층이에요.", "diagram": "./assets/shortcuts/guide/l-easy-3.webp" },
+      { "from": 16, "title": "니콜스관 4층 복도 끝으로", "description": "카페 하랑 쪽 홀에서 N430과 N439 사이 복도로 들어가요. 그대로 직진해 N421과 N431 사이 출구로 나가요.", "diagram": "./assets/shortcuts/guide/l-easy-4.webp" },
+      { "from": 18, "title": "경사로를 올라 우회전", "description": "다솔관과 학생미래인재관 사이의 경사로를 올라가요. 경사로 끝에서 오른쪽으로 꺾어 쭉 가면 도서관이에요.", "diagram": "./assets/shortcuts/guide/l-easy-5.webp" }
+    ]
+  },
+  "l-fast": {
+    "tip": "정문에서는 오른쪽 인도로,\n학생미래인재관부터는 왼쪽 인도로 걸어요!",
+    "steps": [
+      { "from": 0, "title": "정문에서 오른쪽 인도로", "description": "정문으로 들어와 중앙도서관 방향으로 올라가요. 이때 차도를 왼쪽에 두고 오른쪽 인도를 따라 걸어요.", "diagram": "./assets/shortcuts/guide/l-fast-1.webp" },
+      { "from": 10, "title": "학생미래인재관부터 왼쪽 인도로", "description": "학생미래인재관이 보이면, 이곳부터는 차도 왼쪽 인도를 따라 올라가요.", "diagram": "./assets/shortcuts/guide/l-fast-2.webp" },
+      { "from": 14, "title": "중앙도서관까지 직진", "description": "학생미래인재관을 지나 차도를 오른쪽에 두고 인도를 쭉 따라 올라가면 중앙도서관에 도착해요.", "diagram": "./assets/shortcuts/guide/l-fast-3.webp" }
+    ]
+  },
+  "np-easy": {
+    "tip": "중앙도서관이 보이면 조금 더 걸어가요.\n도서관 오른편 사이길이 약학관으로 이어져요!",
+    "steps": [
+      { "from": 0, "title": "정문에서 김수환관으로", "description": "정문으로 들어와 김수환관(K관) 1층에서 엘리베이터를 타고 4층으로 올라가요.", "diagram": "./assets/shortcuts/guide/np-easy-1.webp" },
+      { "from": 5, "title": "김수환관 4층에서 마리아관 1층으로", "description": "밖으로 나와 안드레아 기숙사 옆길을 따라 마리아관(M관) 1층으로 들어가요.", "diagram": "./assets/shortcuts/guide/np-easy-2.webp" },
+      { "from": 15, "title": "마리아관 4층 연결통로", "description": "마리아관 1층에서 엘리베이터를 타고 4층으로 올라가요. 연결통로를 건너면 니콜스관(N관) 4층이에요.", "diagram": "./assets/shortcuts/guide/np-easy-3.webp" },
+      { "from": 18, "title": "니콜스관 4층 복도 끝으로", "description": "카페 하랑 쪽 홀에서 N430과 N439 사이 복도로 들어가요. 그대로 직진해 N421과 N431 사이 출구로 나가요.", "diagram": "./assets/shortcuts/guide/np-easy-4.webp" },
+      { "from": 20, "title": "경사로를 올라 우회전", "description": "다솔관과 학생미래인재관 사이의 경사로를 올라가요. 경사로 끝에서 오른쪽으로 꺾어 중앙도서관 쪽으로 가요.", "diagram": "./assets/shortcuts/guide/np-easy-5.webp" },
+      { "from": 28, "title": "중앙도서관 옆길로 약학관까지", "description": "중앙도서관 앞을 지나 건물 오른편 사이길을 따라가요. 주차장(P) 옆을 지나면 약학관에 도착해요.", "diagram": "./assets/shortcuts/guide/np-easy-6.webp" }
+    ]
+  },
+  "np-fast": {
+    "tip": "김수환관에서는 신데렐라 계단을,\n마리아관에서는 4층행 엘리베이터를 이용해요!",
+    "steps": [
+      { "from": 0, "title": "김수환관 신데렐라 계단", "description": "정문에서 김수환관 쪽으로 걸어가요. 건물 중간에 있는 신데렐라 계단을 끝까지 올라가요.", "diagram": "./assets/shortcuts/guide/np-fast-1.webp" },
+      { "from": 8, "title": "기숙사 옆길을 따라 마리아관 1층으로", "description": "계단 위에서 안드레아 기숙사를 오른쪽에 두고 걸어요. 기숙사를 끼고 오른쪽으로 돌아 마리아관 1층으로 들어가요.", "diagram": "./assets/shortcuts/guide/np-fast-2.webp" },
+      { "from": 15, "title": "마리아관에서 니콜스관으로", "description": "마리아관 1층에서 엘리베이터를 타고 4층에서 내려요. 같은 층의 연결통로를 건너면 니콜스관 4층이에요.", "diagram": "./assets/shortcuts/guide/np-fast-3.webp" },
+      { "from": 18, "title": "니콜스관 4층 복도 끝으로", "description": "카페 하랑 쪽 홀에서 N430과 N439 사이 복도로 들어가요. 그대로 직진해 N421과 N431 사이 출구로 나가요.", "diagram": "./assets/shortcuts/guide/np-fast-4.webp" },
+      { "from": 20, "title": "경사로를 올라 우회전", "description": "출구를 나와 다솔관은 왼쪽, 학생미래인재관은 오른쪽에 두고 경사로를 올라요. 끝에서 우회전해요.", "diagram": "./assets/shortcuts/guide/np-fast-5.webp" },
+      { "from": 28, "title": "중앙도서관 옆길로 약학관까지", "description": "중앙도서관 앞을 지나 오른편 사이길로 들어가요. 도서관을 왼쪽에 두고 주차장 옆길을 따라가면 약학관이에요.", "diagram": "./assets/shortcuts/guide/np-fast-6.webp" }
+    ]
+  }
+};
+const shortcutGuideRoot = document.querySelector('#shortcut-guide');
+const shortcutGuideSteps = document.querySelector('#shortcut-guide-steps');
+const shortcutGuideCount = document.querySelector('#shortcut-guide-count');
+const shortcutGuideTitle = document.querySelector('#shortcut-guide-title');
+const shortcutGuideDesc = document.querySelector('#shortcut-guide-desc');
+const shortcutGuideDiagram = document.querySelector('#shortcut-guide-diagram');
+const shortcutGuideTip = document.querySelector('#shortcut-guide-tip');
+const shortcutGuideTipText = document.querySelector('#shortcut-guide-tip-text');
+const shortcutGuideToggle = document.querySelector('#shortcut-guide-toggle');
+let activeGuide = null, guideReached = -1;
+function guideStepAt(pointIndex) { let k = 0; activeGuide.steps.forEach((s, i) => { if (s.from <= pointIndex) k = i; }); return k; }
+function showGuideStep(i) {
+  const step = activeGuide.steps[i], total = activeGuide.steps.length, pad = n => String(n).padStart(2, '0');
+  shortcutGuideCount.textContent = `STEP ${pad(i + 1)} / ${pad(total)}`;
+  shortcutGuideTitle.textContent = step.title;
+  shortcutGuideDesc.textContent = step.description;
+  shortcutGuideDiagram.src = step.diagram;
+  shortcutGuideDiagram.alt = `${step.title} 경로 그림`;
+  shortcutGuideSteps.querySelectorAll('button').forEach((b, n) => {
+    b.classList.toggle('is-done', n <= guideReached);
+    if (n === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+  });
+}
+function setGuideExpanded(open) {
+  shortcutGuideToggle.setAttribute('aria-expanded', String(open));
+  shortcutGuideToggle.textContent = open ? '안내 접기' : '안내 펼치기';
+  shortcutGuideRoot.classList.toggle('is-collapsed', !open);
+}
+function reachGuidePoint(pointIndex) {
+  if (!activeGuide) return;
+  const k = guideStepAt(pointIndex);
+  if (k !== guideReached) { guideReached = k; showGuideStep(k); }
+}
+function startGuide(route) {
+  activeGuide = shortcutGuides[route.id] || null;
+  guideReached = -1;
+  shortcutGuideRoot.hidden = !activeGuide;
+  shortcutGuideToggle.hidden = !activeGuide;
+  shortcutGuideTip.hidden = true;
+  if (!activeGuide) return;
+  setGuideExpanded(true);
+  shortcutGuideSteps.replaceChildren(...activeGuide.steps.map((s, i) => {
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.className = 'shortcut-guide-dot'; b.textContent = String(i + 1);
+    b.setAttribute('aria-label', `${i + 1}단계: ${s.title}`);
+    b.addEventListener('click', () => showGuideStep(i));
+    li.append(b); return li;
+  }));
+  shortcutGuideTipText.textContent = activeGuide.tip;
+  reachGuidePoint(0);
+}
+function finishGuide() {
+  if (!activeGuide) return;
+  guideReached = activeGuide.steps.length - 1;
+  shortcutGuideSteps.querySelectorAll('button').forEach(b => b.classList.add('is-done'));
+  shortcutGuideTip.hidden = false;
+}
+function clearGuide() {
+  activeGuide = null; guideReached = -1;
+  shortcutGuideRoot.hidden = true; shortcutGuideToggle.hidden = true;
+  shortcutGuideSteps.replaceChildren(); shortcutGuideDiagram.removeAttribute('src');
+}
+shortcutGuideToggle.addEventListener('click', () => setGuideExpanded(shortcutGuideToggle.getAttribute('aria-expanded') !== 'true'));
+// Boundary check between route geometry and guide data: warns during development if they drift apart.
+shortcutRoutes.forEach(r => {
+  const g = shortcutGuides[r.id];
+  if (!g) { console.warn(`[지름길 안내] ${r.id}: 단계 데이터가 없습니다.`); return; }
+  g.steps.forEach((s, i) => {
+    const prev = i ? g.steps[i - 1].from : -1;
+    if (!Number.isInteger(s.from) || s.from <= prev || s.from >= r.points.length - 1 || (i === 0 && s.from !== 0))
+      console.warn(`[지름길 안내] ${r.id} ${i + 1}단계: from(${s.from})이 경로 지점 순서·범위와 맞지 않습니다.`);
+  });
+});
 const shortcutDialog = document.querySelector('#shortcut-dialog');
 const shortcutLayer = document.querySelector('#shortcut-layer');
 const shortcutLine = document.querySelector('#shortcut-line');
@@ -1363,6 +1465,7 @@ function clearShortcut() {
   shortcutCatImage.src=originalCatSrc; shortcutOutline.removeAttribute('points');
   shortcutLine.removeAttribute('points'); shortcutMarkers.replaceChildren();
   shortcutNote.hidden = true; shortcutSummary.hidden = true;
+  clearGuide();
 }
 function playShortcut(route) {
   clearShortcut();
@@ -1372,6 +1475,8 @@ function playShortcut(route) {
   const name = buildings.find(b=>b.id===route.buildingId).alias;
   const type = shortcutTypeLabel[route.type];
   shortcutSummary.hidden=false;
+  shortcutSummary.dataset.type=route.type;
+  startGuide(route);
   document.querySelector('#shortcut-current').textContent=`정문 → ${name} ( ${type} )`;
   shortcutStatus.textContent='고양이가 경로를 안내하고 있어요.';
   shortcutLayer.dataset.type=route.type;
@@ -1386,7 +1491,7 @@ function playShortcut(route) {
   walkingCat.classList.add('shortcut-walking');
   setShortcutCat(...route.points[0]);
   shortcutStage.scrollIntoView({block:'start',behavior:reduceMotion.matches?'instant':'smooth'});
-  function finish(){walkingCat.classList.remove('is-moving');shortcutNote.hidden=true;shortcutStatus.textContent=`${name} 도착!`;shortcutFrame=0;}
+  function finish(){walkingCat.classList.remove('is-moving');shortcutNote.hidden=true;finishGuide();shortcutStatus.textContent=`${name} 도착!`;shortcutFrame=0;}
   if(reduceMotion.matches){setShortcutCat(...route.points.at(-1));finish();return;}
   walkingCat.classList.add('is-moving');
   const pts=route.points, rect=shortcutStage.getBoundingClientRect();
@@ -1400,7 +1505,7 @@ function playShortcut(route) {
     const duration=Math.max(40,Math.hypot(b[0]-a[0],(b[1]-a[1])*ratio)*65);
     const f=Math.min(1,(now-start)/duration);
     setShortcutCat(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f);
-    if(f===1){segment++;start=null;if(segment===pts.length-1){finish();return;}
+    if(f===1){segment++;start=null;reachGuidePoint(segment);if(segment===pts.length-1){finish();return;}
       if(route.stops.includes(segment)){pauseUntil=now+1000;walkingCat.classList.remove('is-moving');shortcutNote.textContent='엘리베이터 이용';shortcutNote.style.left=`${b[0]}%`;shortcutNote.style.top=`${b[1]}%`;shortcutNote.hidden=false;}
     }
     shortcutFrame=requestAnimationFrame(tick);
