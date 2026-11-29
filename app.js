@@ -1344,6 +1344,15 @@ const shortcutRoutes = [
     "stops": []
   }
 ];
+// Add measured minutes, confirmed waypoints and photos here. Empty images render blank slots.
+const shortcutGuideData = {
+  "n-easy": {"minutes": null, "stairs": null, "markers": [], "steps": [{"title": "학교 정문에서 출발해요", "description": "지도에 표시된 출발점에서 경로를 따라 이동하세요.", "image": ""}, {"title": "엘리베이터 이용 구간을 지나가요", "description": "정확한 출입구와 층수는 현장 확인 후 추가할 예정이에요.", "image": ""}, {"title": "니콜스관에 도착해요", "description": "목적지의 출입구를 확인하세요.", "image": ""}]},
+  "n-fast": {"minutes": null, "stairs": null, "markers": [], "steps": [{"title": "학교 정문에서 출발해요", "description": "지도에 표시된 출발점에서 경로를 따라 이동하세요.", "image": ""}, {"title": "지도에 표시된 빠른 길을 따라가요", "description": "갈림길에서 지도에 표시된 경로를 확인하세요.", "image": ""}, {"title": "니콜스관에 도착해요", "description": "목적지의 출입구를 확인하세요.", "image": ""}]},
+  "l-easy": {"minutes": null, "stairs": null, "markers": [], "steps": [{"title": "학교 정문에서 출발해요", "description": "지도에 표시된 출발점에서 경로를 따라 이동하세요.", "image": ""}, {"title": "엘리베이터 이용 구간을 지나가요", "description": "정확한 출입구와 층수는 현장 확인 후 추가할 예정이에요.", "image": ""}, {"title": "중앙도서관에 도착해요", "description": "목적지의 출입구를 확인하세요.", "image": ""}]},
+  "l-fast": {"minutes": null, "stairs": null, "markers": [], "steps": [{"title": "학교 정문에서 출발해요", "description": "지도에 표시된 출발점에서 경로를 따라 이동하세요.", "image": ""}, {"title": "지도에 표시된 빠른 길을 따라가요", "description": "갈림길에서 지도에 표시된 경로를 확인하세요.", "image": ""}, {"title": "중앙도서관에 도착해요", "description": "목적지의 출입구를 확인하세요.", "image": ""}]},
+  "np-easy": {"minutes": null, "stairs": null, "markers": [], "steps": [{"title": "학교 정문에서 출발해요", "description": "지도에 표시된 출발점에서 경로를 따라 이동하세요.", "image": ""}, {"title": "엘리베이터 이용 구간을 지나가요", "description": "정확한 출입구와 층수는 현장 확인 후 추가할 예정이에요.", "image": ""}, {"title": "약학관에 도착해요", "description": "목적지의 출입구를 확인하세요.", "image": ""}]},
+  "np-fast": {"minutes": null, "stairs": null, "markers": [], "steps": [{"title": "학교 정문에서 출발해요", "description": "지도에 표시된 출발점에서 경로를 따라 이동하세요.", "image": ""}, {"title": "지도에 표시된 빠른 길을 따라가요", "description": "갈림길에서 지도에 표시된 경로를 확인하세요.", "image": ""}, {"title": "약학관에 도착해요", "description": "목적지의 출입구를 확인하세요.", "image": ""}]},
+};
 const shortcutDialog = document.querySelector('#shortcut-dialog');
 const shortcutLayer = document.querySelector('#shortcut-layer');
 const shortcutLine = document.querySelector('#shortcut-line');
@@ -1354,6 +1363,32 @@ const shortcutStatus = document.querySelector('#shortcut-status');
 const shortcutStage = document.querySelector('#map-stage');
 const shortcutTypeLabel = { fast: '빠른 길', easy: '편한 길' };
 let activeShortcut = null, shortcutFrame = 0;
+const shortcutDetail = document.querySelector('#shortcut-detail');
+const shortcutOutline = document.querySelector('#shortcut-outline');
+const shortcutCatImage = walkingCat.querySelector('img');
+const originalCatSrc = shortcutCatImage.getAttribute('src');
+const shortcutMascots = {fast:'./assets/shortcuts/fast-cat.webp',easy:'./assets/shortcuts/easy-cat.webp'};
+const shortcutMarkerLabels = {stairs:'계단',elevator:'엘리베이터',slope:'경사로',connection:'연결통로',indoor:'실내 이동',caution:'주의 구간'};
+const shortcutMarkerSymbols = {stairs:'↗',elevator:'↕',slope:'△',connection:'↔',indoor:'⌂',caution:'!'};
+function guideNode(tag, cls, value){const el=document.createElement(tag);if(cls)el.className=cls;if(value!=null)el.textContent=value;return el;}
+function renderShortcutDetail(route){
+  const data=shortcutGuideData[route.id];
+  const name=buildings.find(b=>b.id===route.buildingId).alias;
+  shortcutDetail.replaceChildren();shortcutDetail.dataset.type=route.type;shortcutDetail.hidden=false;
+  shortcutDetail.append(guideNode('span','overline','SHORTCUT GUIDE'),guideNode('h3','',`정문 → ${name}`));
+  const switcher=guideNode('div','shortcut-compare');
+  shortcutRoutes.filter(r=>r.buildingId===route.buildingId).sort((a,b)=>a.type==='fast'?-1:1).forEach(r=>{
+    const d=shortcutGuideData[r.id], btn=guideNode('button','shortcut-option');btn.type='button';btn.dataset.type=r.type;btn.setAttribute('aria-pressed',String(r===route));
+    btn.append(guideNode('strong','',shortcutTypeLabel[r.type]),guideNode('span','shortcut-time',d.minutes==null?'시간 미측정':`${d.minutes}분`),guideNode('small','',r.type==='easy'?'엘리베이터 이용 경로':'빠르게 이동하는 경로'));
+    btn.addEventListener('click',()=>playShortcut(r));switcher.append(btn);
+  });shortcutDetail.append(switcher);
+  const legend=guideNode('div','shortcut-legend');legend.append(guideNode('span','fast-legend','빠른 길'),guideNode('span','easy-legend','편한 길'));shortcutDetail.append(legend);
+  const keys=guideNode('div','shortcut-symbols');Object.entries(shortcutMarkerLabels).forEach(([key,label])=>{const item=guideNode('div','shortcut-symbol');item.append(guideNode('b',`symbol-${key}`,shortcutMarkerSymbols[key]),guideNode('span','',label));keys.append(item);});shortcutDetail.append(keys);
+  shortcutDetail.append(guideNode('h3','shortcut-guide-heading',`사진으로 따라가는 ${shortcutTypeLabel[route.type]}`));
+  const stats=guideNode('div','shortcut-stats');[['예상 시간',data.minutes==null?'미측정':`${data.minutes}분`],['안내 단계',`${data.steps.length}단계`],['계단 이용',data.stairs==null?'미확인':data.stairs?'있음':'없음']].forEach(([k,v])=>{const cell=guideNode('div','');cell.append(guideNode('small','',k),guideNode('strong','',v));stats.append(cell);});shortcutDetail.append(stats);
+  data.steps.forEach((step,i)=>{const row=guideNode('article','shortcut-step');const num=guideNode('span','shortcut-step-number',String(i+1).padStart(2,'0'));const body=guideNode('div','shortcut-step-body');body.append(guideNode('h4','',step.title));const photo=guideNode('div','shortcut-step-photo');if(step.image){const img=guideNode('img','');img.src=step.image;img.alt=step.title;img.loading='lazy';photo.append(img);}else{photo.setAttribute('aria-label','현장 사진 미등록');}body.append(photo,guideNode('p','',step.description));row.append(num,body);shortcutDetail.append(row);});
+  const tip=guideNode('div','shortcut-tip');tip.append(guideNode('strong','','ZIP 고양이의 한마디!'),guideNode('p','','처음 가는 길이라면 지도에서 이동 방향을 확인하며 천천히 이동해 보세요.'));shortcutDetail.append(tip);
+}
 function setShortcutCat(x,y) {
   walkingCat.classList.toggle('facing-right', x > catPosition.x || (x === catPosition.x && walkingCat.classList.contains('facing-right')));
   walkingCat.style.left = `${x}%`; walkingCat.style.top = `${y}%`;
@@ -1363,7 +1398,8 @@ function clearShortcut() {
   if (!activeShortcut) return;
   cancelAnimationFrame(shortcutFrame); shortcutFrame = 0;
   activeShortcut = null;
-  walkingCat.classList.remove('shortcut-walking','is-moving');
+  walkingCat.classList.remove('shortcut-walking','is-moving','shortcut-mascot-active');
+  shortcutCatImage.src=originalCatSrc; shortcutDetail.hidden=true; shortcutOutline.removeAttribute('points');
   shortcutLine.removeAttribute('points'); shortcutMarkers.replaceChildren();
   shortcutNote.hidden = true; shortcutSummary.hidden = true;
 }
@@ -1379,11 +1415,13 @@ function playShortcut(route) {
   shortcutStatus.textContent='고양이가 경로를 안내하고 있어요.';
   shortcutLayer.dataset.type=route.type;
   shortcutLine.setAttribute('points',route.points.map(p=>p.join(',')).join(' '));
+  shortcutOutline.setAttribute('points',shortcutLine.getAttribute('points'));
+  renderShortcutDetail(route);
   const ns='http://www.w3.org/2000/svg';
-  [0,...route.stops,route.points.length-1].forEach(i=>{
-    const circle=document.createElementNS(ns,'circle');
-    circle.setAttribute('cx',route.points[i][0]);circle.setAttribute('cy',route.points[i][1]);circle.setAttribute('r','0.65');shortcutMarkers.appendChild(circle);
-  });
+  const markers=[{index:0,label:'출발',symbol:'●'},{index:route.points.length-1,label:'도착',symbol:'●'},...route.stops.map(index=>({index,label:'엘리베이터 이용',symbol:'↕'})),...shortcutGuideData[route.id].markers.map(m=>({index:m.index,label:shortcutMarkerLabels[m.type],symbol:shortcutMarkerSymbols[m.type]}))];
+  markers.forEach(m=>{const pt=route.points[m.index];if(!pt||!m.label)return;const marker=document.createElementNS(ns,'g');marker.setAttribute('class','shortcut-marker');marker.setAttribute('transform',`translate(${pt[0]} ${pt[1]})`);marker.setAttribute('tabindex','0');marker.setAttribute('role','button');marker.setAttribute('aria-label',m.label);const circle=document.createElementNS(ns,'circle');circle.setAttribute('r','1.25');const text=document.createElementNS(ns,'text');text.setAttribute('text-anchor','middle');text.setAttribute('dominant-baseline','central');text.textContent=m.symbol;marker.append(circle,text);const show=()=>{shortcutNote.textContent=m.label;shortcutNote.style.left=`${pt[0]}%`;shortcutNote.style.top=`${pt[1]}%`;shortcutNote.hidden=false;};marker.addEventListener('click',show);marker.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show();}});shortcutMarkers.append(marker);});
+  shortcutCatImage.src=shortcutMascots[route.type];
+  walkingCat.classList.add('shortcut-mascot-active');
   walkingCat.classList.add('shortcut-walking');
   setShortcutCat(...route.points[0]);
   shortcutStage.scrollIntoView({block:'start',behavior:reduceMotion.matches?'instant':'smooth'});
