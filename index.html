@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#084bd1" />
   <meta name="description" content="가톨릭대학교 캠퍼스 안내 지도. 지도에서 건물을 선택하고 층별 도면을 확인하세요." />
   <title>가대 ZIP | 캠퍼스 안내</title>
-  <link rel="stylesheet" href="./styles.css?v=4" />
-<script src="./app.js?v=4" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=5" />
+<script src="./app.js?v=5" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -29,7 +29,7 @@
     <div class="workspace">
       <section class="map-panel" aria-labelledby="map-title">
         <div class="panel-heading"><div><span class="overline">01 / CAMPUS</span><h2 id="map-title">캠퍼스 전체 지도</h2></div></div>
-        <div class="map-stage" id="map-stage"><img class="campus-map" src="./assets/campus-map.jpg" alt="가톨릭대학교 캠퍼스 건물 배치도. 각 번호는 클릭하여 자세한 정보를 볼 수 있습니다." draggable="false" /><svg id="shortcut-layer" class="shortcut-layer" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline id="shortcut-line" fill="none"/><g id="shortcut-markers"></g></svg><div id="shortcut-note" class="shortcut-note" hidden></div><div id="map-hotspots" class="hotspots"></div><div id="walking-cat" class="walking-cat" aria-hidden="true"><img src="./assets/campus-cat_left.png" alt="" draggable="false" /></div>
+        <div class="map-stage" id="map-stage"><img class="campus-map" src="./assets/campus-map.jpg" alt="가톨릭대학교 캠퍼스 건물 배치도. 각 번호는 클릭하여 자세한 정보를 볼 수 있습니다." draggable="false" /><svg id="shortcut-layer" class="shortcut-layer" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="선택한 지름길 경로"><polyline id="shortcut-outline" fill="none"/><polyline id="shortcut-line" fill="none"/><g id="shortcut-markers"></g></svg><div id="shortcut-note" class="shortcut-note" hidden></div><div id="map-hotspots" class="hotspots"></div><div id="walking-cat" class="walking-cat" aria-hidden="true"><img src="./assets/campus-cat_left.png" alt="" draggable="false" /></div>
           <div class="facility-menu" role="group" aria-label="교내 편의시설">
             <button type="button" class="facility-btn" data-facility="cafe" aria-haspopup="dialog"><img src="./assets/facility-icons/cafe.webp" alt="" /><span>카페</span></button>
             <button type="button" class="facility-btn" data-facility="restaurant" aria-haspopup="dialog"><img src="./assets/facility-icons/restaurant.webp" alt="" /><span>식당</span></button>
@@ -40,15 +40,14 @@
         <section class="shortcut-panel" aria-label="캠퍼스 지름길">
           <div id="shortcut-summary" hidden><strong id="shortcut-current"></strong><p id="shortcut-status" role="status"></p><div class="shortcut-actions"><button type="button" id="shortcut-replay">다시 보기</button><button type="button" id="shortcut-clear">경로 지우기</button></div></div>
           <div id="shortcut-card" class="shortcut-card">
-            <svg class="shortcut-peek" viewBox="0 0 92 56" aria-hidden="true"><ellipse cx="46" cy="6" rx="15" ry="4" fill="none" stroke="#084bd1" stroke-width="2.5"/><path d="M10 56V30L20 14L32 26H60L72 14L82 30V56Z" fill="#fff" stroke="#084bd1" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 26L21 19L26 25M66 25L71 19L75 26" fill="#f7b6c8"/><path d="M30 43q5-6 10 0M52 43q5-6 10 0" fill="none" stroke="#084bd1" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="24" cy="50" rx="5" ry="3" fill="#f7b6c8"/><ellipse cx="68" cy="50" rx="5" ry="3" fill="#f7b6c8"/></svg>
-            <svg class="shortcut-paws" viewBox="0 0 30 16" aria-hidden="true"><circle cx="6" cy="8" r="6" fill="#fff" stroke="#084bd1" stroke-width="2"/><circle cx="24" cy="8" r="6" fill="#fff" stroke="#084bd1" stroke-width="2"/></svg>
             <span class="overline">CAMPUS SHORTCUT</span>
             <h3 class="shortcut-card-title">캠퍼스 지름길 안내</h3>
             <div class="shortcut-picks">
-              <button type="button" class="shortcut-pick" data-shortcut-type="fast" aria-haspopup="dialog"><svg viewBox="0 0 44 40" aria-hidden="true"><path d="M6 36V14L12 2L19 10H27L34 2L40 14V36Z" fill="#fff3d1" stroke="#084bd1" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 21l5 2-5 2M31 21l-5 2 5 2" fill="none" stroke="#084bd1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 30q3 3 6 0" fill="none" stroke="#084bd1" stroke-width="2" stroke-linecap="round"/><path d="M0 16h4M0 24h3" stroke="#084bd1" stroke-width="2" stroke-linecap="round"/></svg><span class="shortcut-pick-text"><strong>빠른 길</strong><small>가장 짧은 경로</small></span><span class="shortcut-pick-arrow" aria-hidden="true">›</span></button>
-              <button type="button" class="shortcut-pick" data-shortcut-type="easy" aria-haspopup="dialog"><svg viewBox="0 0 44 40" aria-hidden="true"><path d="M6 36V14L12 2L19 10H27L34 2L40 14V36Z" fill="#eaf6ed" stroke="#084bd1" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 22q4 3 8 0M24 22q4 3 8 0" fill="none" stroke="#084bd1" stroke-width="2" stroke-linecap="round"/><path d="M19 30q3 2 6 0" fill="none" stroke="#084bd1" stroke-width="2" stroke-linecap="round"/><path d="M33 4h5l-5 6h5" fill="none" stroke="#084bd1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="shortcut-pick-text"><strong>편한 길</strong><small>엘리베이터 이용 경로</small></span><span class="shortcut-pick-arrow" aria-hidden="true">›</span></button>
+              <button type="button" class="shortcut-pick" data-shortcut-type="fast" aria-haspopup="dialog"><img class="shortcut-mascot" src="./assets/shortcuts/fast-cat.webp" width="640" height="640" alt="" /><span class="shortcut-pick-text"><strong>빠른 길</strong><small>빠르게 이동하는 경로</small></span><span class="shortcut-pick-arrow" aria-hidden="true">›</span></button>
+              <button type="button" class="shortcut-pick" data-shortcut-type="easy" aria-haspopup="dialog"><img class="shortcut-mascot" src="./assets/shortcuts/easy-cat.webp" width="640" height="640" alt="" /><span class="shortcut-pick-text"><strong>편한 길</strong><small>엘리베이터 이용 경로</small></span><span class="shortcut-pick-arrow" aria-hidden="true">›</span></button>
             </div>
           </div>
+          <section id="shortcut-detail" class="shortcut-detail" hidden aria-label="상세 경로 안내"></section>
         </section>
       </section>
       <aside class="directory-panel" aria-labelledby="directory-title">
