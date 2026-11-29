@@ -434,12 +434,12 @@ const facilityCategories = {
   },
   {
     "name": "김수환관 (K관)",
-    "location": "1층 카페멘사 내부",
+    "location": "1층 카페멘사 (Café Mensa) 내부",
     "image": "./assets/facilities/cup-return-20.webp"
   }, 
   {
     "name": "김수환관 (K관)",
-    "location": "1층 카페멘사 출입구 옆",
+    "location": "1층 카페멘사 (Café Mensa) 출입구 옆",
     "image": "./assets/facilities/cup-return-01.webp"
   },
   {
@@ -464,7 +464,7 @@ const facilityCategories = {
   },
   {
     "name": "안드레아관",
-    "location": "카페 클럽 1847 맞은편",
+    "location": "카페 CLUB 1847 맞은편",
     "image": "./assets/facilities/cup-return-08.webp"
   },
   {
@@ -474,7 +474,7 @@ const facilityCategories = {
   },
   {
     "name": "니콜스관 (N관)",
-    "location": "4층 카페하랑 맞은편 휴게공간",
+    "location": "4층 카페하랑 (café harang) 맞은편 휴게공간",
     "image": "./assets/facilities/cup-return-14.webp"
   },
   {
@@ -489,12 +489,12 @@ const facilityCategories = {
   },
   {
     "name": "학생미래인재관 (B관)",
-    "location": "1층 카페보나 옆",
+    "location": "1층 카페보나 (Café Bona) 옆",
     "image": "./assets/facilities/cup-return-03.webp"
   },
   {
     "name": "학생미래인재관 (B관)",
-    "location": "2층 부온프란조 식당 옆",
+    "location": "2층 부온프란조 (Buon Pranzo) 식당 옆",
     "image": "./assets/facilities/cup-return-02.webp"
   },
   {
@@ -504,7 +504,7 @@ const facilityCategories = {
   },
   {
     "name": "중앙도서관 (베리타스관)",
-    "location": "2층 카페드림 옆 휴게실 내부",
+    "location": "2층 카페드림 (café dream) 옆 휴게실 내부",
     "image": "./assets/facilities/cup-return-05.webp"
   },
   {
