@@ -266,7 +266,7 @@ function drawTabs() {
   if (!selectedBuilding.floors.length) {
     const msg = document.createElement('span');
     msg.className = 'floor-empty';
-    msg.textContent = '등록된 층 정보가 없습니다.';
+    msg.textContent = '등록된 층 정보가 없어요.';
     floorTabs.appendChild(msg);
     return;
   }
@@ -577,7 +577,7 @@ function openFacility(key) {
   if (!category.items.length) {
     const message = document.createElement('p');
     message.className = 'facility-empty';
-    message.textContent = '시설 사진과 위치 정보를 준비 중입니다.';
+    message.textContent = '시설 사진과 위치 정보를 준비하고 있어요.';
     facilityList.appendChild(message);
   }
   category.items.forEach(item => {
@@ -593,7 +593,7 @@ function openFacility(key) {
       photo.alt = `${item.name} 사진`;
       photo.addEventListener('error', () => {
         const note = document.createElement('p');
-        note.textContent = '사진을 불러올 수 없습니다.';
+        note.textContent = '사진을 불러올 수 없어요.';
         photo.replaceWith(note);
       }, { once: true });
       photo.src = item.image;
@@ -1430,11 +1430,11 @@ shortcutGuideToggle.addEventListener('click', () => setGuideExpanded(shortcutGui
 // Boundary check between route geometry and guide data: warns during development if they drift apart.
 shortcutRoutes.forEach(r => {
   const g = shortcutGuides[r.id];
-  if (!g) { console.warn(`[지름길 안내] ${r.id}: 단계 데이터가 없습니다.`); return; }
+  if (!g) { console.warn(`[지름길 안내] ${r.id}: 단계 데이터가 없어요.`); return; }
   g.steps.forEach((s, i) => {
     const prev = i ? g.steps[i - 1].from : -1;
     if (!Number.isInteger(s.from) || s.from <= prev || s.from >= r.points.length - 1 || (i === 0 && s.from !== 0))
-      console.warn(`[지름길 안내] ${r.id} ${i + 1}단계: from(${s.from})이 경로 지점 순서·범위와 맞지 않습니다.`);
+      console.warn(`[지름길 안내] ${r.id} ${i + 1}단계: from(${s.from})이 경로 지점 순서·범위와 맞지 않아요.`);
   });
 });
 const shortcutDialog = document.querySelector('#shortcut-dialog');
