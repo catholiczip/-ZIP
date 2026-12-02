@@ -289,10 +289,10 @@
 .shortcut-time{flex-shrink:0;white-space:nowrap;font-size:12px;font-weight:800;padding:5px 9px;border-radius:20px;background:#fff;border:1px solid currentColor}
 
 /* ZIP cat tip: mascot beside the speech text, as in the route guide artwork. */
-.shortcut-guide-tip{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center}
-.shortcut-guide-tip-cat{display:block;width:64px;height:auto;transform:scaleX(-1);filter:drop-shadow(0 2px 2px rgba(15,35,80,.18))}
+.shortcut-guide-tip{display:grid;grid-template-columns:clamp(84px,30%,128px) minmax(0,1fr);gap:12px;align-items:center}
+.shortcut-guide-tip-cat{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 3px rgba(15,35,80,.16))}
 .shortcut-guide-tip-body{min-width:0}
-@media(max-width:540px){.shortcut-guide-tip{grid-template-columns:48px minmax(0,1fr);gap:8px}.shortcut-guide-tip-cat{width:48px}}
+@media(max-width:540px){.shortcut-guide-tip{gap:8px}}
 
 /* CJK fonts: use a native Chinese/Japanese face first so Han characters get the right glyph forms. */
 html:lang(zh){font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',Pretendard,system-ui,sans-serif}
