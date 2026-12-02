@@ -1,15 +1,3 @@
-// =====================================================================
-// 1. 다국어(i18n) 계약
-// ---------------------------------------------------------------------
-// - 화면 고정 문구: HTML 요소의 data-i18n / data-i18n-<속성> 키 → I18N[lang][key]
-// - 데이터 문구: 문자열(모든 언어 공통, 예: "GS25") 또는 LocalizedText { ko, en, zh, ja }
-//   → 화면에 쓸 때는 항상 tr(value)로 꺼냅니다.
-// - 번역이 빠진 키·필드는 ko로 대체되며, 개발 중 콘솔에 경고가 뜹니다.
-// - 언어가 바뀌면 setLanguage()가 정적 문구를 갱신하고 onLanguageChange 구독자를 호출합니다.
-//   동적으로 그리는 화면(목록, 팝업, 지름길 안내)은 각자 구독자를 등록해 스스로 다시 그립니다.
-// - asset.* 키는 언어별 이미지 경로입니다. ko에만 두면 모든 언어가 같은 이미지를 쓰고,
-//   번역 이미지가 생기면 해당 언어에 키 하나만 추가하면 됩니다.
-// =====================================================================
 const SUPPORTED_LANGS = ['ko', 'en', 'zh', 'ja'];
 const HTML_LANG = { ko: 'ko', en: 'en', zh: 'zh-CN', ja: 'ja' };
 const LANG_STORAGE_KEY = 'campusLang';
@@ -61,6 +49,8 @@ const I18N = {
     "shortcut.walking": "고양이가 경로를 안내하고 있어요.",
     "shortcut.arrived": "{name} 도착!",
     "shortcut.elevator": "엘리베이터 이용",
+    "shortcut.walkMin": "약 {min}분",
+    "shortcut.walkMinSec": "약 {min}분 {sec}초",
     "shortcut.replay": "다시 보기",
     "shortcut.clear": "경로 지우기",
     "shortcut.hideGuide": "안내 접기",
@@ -179,6 +169,8 @@ const I18N = {
     "shortcut.walking": "The cat is guiding you along the route.",
     "shortcut.arrived": "Arrived at {name}!",
     "shortcut.elevator": "Take the elevator",
+    "shortcut.walkMin": "About {min} min",
+    "shortcut.walkMinSec": "About {min} min {sec} s",
     "shortcut.replay": "Replay",
     "shortcut.clear": "Clear route",
     "shortcut.hideGuide": "Hide guide",
@@ -250,7 +242,9 @@ const I18N = {
     "tour.search.title": "Building search",
     "tour.search.text": "Type a building name or code (in any language) to find it quickly.",
     "tour.list.title": "Building list",
-    "tour.list.text": "You can also pick a building from the list. Need this guide again? Tap the ? button at the top!"
+    "tour.list.text": "You can also pick a building from the list. Need this guide again? Tap the ? button at the top!",
+    "asset.campusMap": "./assets/campus-map-en.jpg?v=2",
+    "asset.cupMap": "./assets/facilities/campus-cup-map-en.webp"
   },
   zh: {
     "meta.title": "가대 ZIP | 校园指南",
@@ -295,6 +289,8 @@ const I18N = {
     "shortcut.walking": "小猫正在为你带路。",
     "shortcut.arrived": "已到达{name}！",
     "shortcut.elevator": "乘坐电梯",
+    "shortcut.walkMin": "约{min}分钟",
+    "shortcut.walkMinSec": "约{min}分{sec}秒",
     "shortcut.replay": "重新播放",
     "shortcut.clear": "清除路线",
     "shortcut.hideGuide": "收起指南",
@@ -346,7 +342,7 @@ const I18N = {
     "status.faculty": "教授研究室指南",
     "faculty.aria": "教授研究室指南",
     "faculty.title": "{floor} · 教授研究室",
-    "faculty.desc": "弥额尔馆教授研究楼楼层指南",
+    "faculty.desc": "米迦勒馆教授研究楼楼层指南",
     "tour.kicker": "가대 ZIP · 使用指南",
     "tour.close": "关闭指南",
     "tour.skip": "跳过",
@@ -366,7 +362,9 @@ const I18N = {
     "tour.search.title": "建筑搜索",
     "tour.search.text": "输入建筑名称或简称（任意语言均可），即可快速找到想去的建筑。",
     "tour.list.title": "建筑列表",
-    "tour.list.text": "也可以在建筑列表中选择想去的建筑。如需再次查看指南，请点击上方的 ? 按钮！"
+    "tour.list.text": "也可以在建筑列表中选择想去的建筑。如需再次查看指南，请点击上方的 ? 按钮！",
+    "asset.campusMap": "./assets/campus-map-zh.jpg?v=2",
+    "asset.cupMap": "./assets/facilities/campus-cup-map-zh.webp"
   },
   ja: {
     "meta.title": "가대 ZIP | キャンパス案内",
@@ -411,6 +409,8 @@ const I18N = {
     "shortcut.walking": "猫がルートを案内しています。",
     "shortcut.arrived": "{name}に到着！",
     "shortcut.elevator": "エレベーター利用",
+    "shortcut.walkMin": "約{min}分",
+    "shortcut.walkMinSec": "約{min}分{sec}秒",
     "shortcut.replay": "もう一度見る",
     "shortcut.clear": "ルートを消す",
     "shortcut.hideGuide": "案内を閉じる",
@@ -482,7 +482,9 @@ const I18N = {
     "tour.search.title": "建物検索",
     "tour.search.text": "建物名や略称（どの言語でも可）を入力すると、目的の建物をすばやく探せます。",
     "tour.list.title": "建物リスト",
-    "tour.list.text": "建物リストからも建物を選べます。案内をもう一度見たいときは、上部の ? ボタンを押してください！"
+    "tour.list.text": "建物リストからも建物を選べます。案内をもう一度見たいときは、上部の ? ボタンを押してください！",
+    "asset.campusMap": "./assets/campus-map-ja.jpg?v=2",
+    "asset.cupMap": "./assets/facilities/campus-cup-map-ja.webp"
   }
 };
 
@@ -664,26 +666,26 @@ const normalizeSearch = value => String(value).replace(/\s+/g, '').toLowerCase()
 const buildings = [
   { id:1,  name:L('정문', 'Main Gate', '正门', '正門'), x:20.0, y:67.4 },
   { id:2,  name:L('창업보육센터', 'Startup Incubation Center', '创业孵化中心', '創業保育センター'), x:17.1, y:65.2 },
-  { id:3,  name:L('K관', 'K Hall', 'K馆', 'K館'), alias:L('김수환관', 'Kim Sou-hwan Hall', '金寿焕馆', '金寿煥館'), x:24.4, y:56.9, planKey:'kim' },
+  { id:3,  name:L('K관', 'K Hall', 'K馆', 'K館'), alias:L('김수환관', 'Kim Sou-hwan Hall', '金寿焕馆', 'キム・スファン館'), x:24.4, y:56.9, planKey:'kim' },
   { id:4,  name:L('스테파노 기숙사', 'Stephano Dormitory', '斯德望宿舍', 'ステファノ寮'), x:14.4, y:53.3 },
-  { id:5,  name:L('안드레아 기숙사', 'Andrea Dormitory', '安德肋宿舍', 'アンドレア寮'), x:26.6, y:51.3 },
+  { id:5,  name:L('안드레아 기숙사', 'Andreas Dormitory', '安德烈宿舍', 'アンドレア寮'), x:26.6, y:51.3 },
   { id:6,  name:L('M관', 'M Hall', 'M馆', 'M館'), alias:L('마리아관', 'Maria Hall', '玛利亚馆', 'マリア館'), x:37.7, y:55.7, planKey:'maria' },
   { id:7,  name:L('N관', 'N Hall', 'N馆', 'N館'), alias:L('니콜스관', 'Nicholls Hall', '尼科尔斯馆', 'ニコルス館'), x:33.2, y:45.7, planKey:'nicholls' },
   { id:8,  name:L('BA관', 'BA Hall', 'BA馆', 'BA館'), alias:L('밤비노관', 'Bambino Hall', '班比诺馆', 'バンビーノ館'), x:34.6, y:40.2, planKey:'bambino' },
-  { id:9,  name:L('D관', 'D Hall', 'D馆', 'D館'), alias:L('다솔관', 'Dasol Hall', '多率馆', 'タソル館'), x:33.5, y:33.4, planKey:'dasol' },
+  { id:9,  name:L('D관', 'D Hall', 'D馆', 'D館'), alias:L('다솔관', 'Dasol Hall', '达索尔馆', 'ダソル館'), x:33.5, y:33.4, planKey:'dasol' },
   { id:10, name:L('V관', 'V Hall', 'V馆', 'V館'), alias:L('비르투스관', 'Virtus Hall', '维尔图斯馆', 'ヴィルトゥス館'), x:29.6, y:41.1, planKey:'virtus' },
-  { id:11, name:L('B관(소피이바라관)', 'B Hall (Sophie Barat Hall)', 'B馆（索菲·巴拉馆）', 'B館（ソフィー・バラ館）'), alias:L('학생미래인재관', 'Student Future Talent Hall', '学生未来人才馆', '学生未来人材館'), x:44.7, y:36.0, planKey:'student' },
-  { id:12, name:L('하늘동산', 'Haneul Hill', '天空之丘', '空の丘'), x:49.8, y:47.2 },
-  { id:13, name:L('H관', 'H Hall', 'H馆', 'H館'), alias:L('미카엘관 - 행정동', 'Michael Hall – Administration', '弥额尔馆 - 行政楼', 'ミカエル館 - 行政棟'), x:53.0, y:26.7, planKey:'mikael_admin' },
-  { id:14, name:L('T관', 'T Hall', 'T馆', 'T館'), alias:L('미카엘관 - 교수연구동', 'Michael Hall – Faculty Research', '弥额尔馆 - 教授研究楼', 'ミカエル館 - 教員研究棟'), x:46.6, y:26.2, planKey:'mikael_faculty', infoFloors:facultyFloorInfo },
-  { id:15, name:L('베리타스관', 'Veritas Hall', '维理塔斯馆', 'ヴェリタス館'), alias:L('중앙도서관', 'Central Library', '中央图书馆', '中央図書館'), x:63.2, y:26.9, planKey:'library' },
-  { id:16, name:L('SH관', 'SH Hall', 'SH馆', 'SH館'), alias:L('성심관', 'Seongsim Hall', '圣心馆', '聖心館'), x:82.1, y:17.9, planKey:'seongsim' },
-  { id:17, name:L('NP관', 'NP Hall', 'NP馆', 'NP館'), alias:L('정진석 추기경 약학관', 'Cardinal Cheong Jin-suk Pharmacy Hall', '郑镇奭枢机药学馆', '鄭鎮奭枢機卿薬学館'), x:67.3, y:16.7, planKey:'pharmacy' },
+  { id:11, name:L('B관(소피이바라관)', 'B Hall', 'B馆', 'B館'), alias:L('학생미래인재관', 'Sophie Barat Hall', '索菲·巴拉馆', 'ソフィー・バラ館'), x:44.7, y:36.0, planKey:'student' },
+  { id:12, name:L('스머프동산', 'Smurf Hill', '蓝精灵山丘', 'スマーフの丘'), x:49.8, y:47.2 },
+  { id:13, name:L('H관', 'H Hall', 'H馆', 'H館'), alias:L('미카엘관 - 행정동', 'Michael Hall – Administration', '米迦勒馆 - 行政楼', 'ミカエル館 - 行政棟'), x:53.0, y:26.7, planKey:'mikael_admin' },
+  { id:14, name:L('T관', 'T Hall', 'T馆', 'T館'), alias:L('미카엘관 - 교수연구동', 'Michael Hall – Faculty Research', '米迦勒馆 - 教授研究楼', 'ミカエル館 - 教員研究棟'), x:46.6, y:26.2, planKey:'mikael_faculty', infoFloors:facultyFloorInfo },
+  { id:15, name:L('베리타스관', 'Veritas Hall', '维里塔斯馆', 'ヴェリタス館'), alias:L('중앙도서관', 'Central Library', '中央图书馆', '中央図書館'), x:63.2, y:26.9, planKey:'library' },
+  { id:16, name:L('SH관', 'SH Hall', 'SH馆', 'SH館'), alias:L('성심관', 'Songsim Hall', '圣心馆', '聖心館'), x:82.1, y:17.9, planKey:'seongsim' },
+  { id:17, name:L('NP관', 'NP Hall', 'NP馆', 'NP館'), alias:L('정진석 추기경 약학관', 'Nicholas Cardinal Cheong Pharmacy Hall', '郑镇奭枢机药学馆', '鄭鎮奭枢機卿薬学館'), x:67.3, y:16.7, planKey:'pharmacy' },
   { id:18, name:L('CH관', 'CH Hall', 'CH馆', 'CH館'), alias:L('콘서트홀', 'Concert Hall', '音乐厅', 'コンサートホール'), x:86.0, y:29.7, planKey:'concert' },
-  { id:19, name:L('대운동장', 'Main Sports Field', '大运动场', '大運動場'), x:75.8, y:41.3 },
+  { id:19, name:L('대운동장', 'Athletic Ground', '田径场', '運動場'), x:75.8, y:41.3 },
   { id:20, name:L('바오로관(사제관)', "Paul Hall (Priests' Residence)", '保禄馆（神父宿舍）', 'パウロ館（司祭館）'), x:21.0, y:34.7 },
   { id:21, name:L('국제교류관', 'International Exchange Hall', '国际交流馆', '国際交流館'), x:24.3, y:30.0 },
-  { id:22, name:L('예수성심성당', 'Sacred Heart of Jesus Church', '耶稣圣心堂', 'イエスの聖心聖堂'), x:8.1, y:47.0 },
+  { id:22, name:L('예수성심성당', 'Chapel of the Sacred Heart', '耶稣圣心堂', 'イエスの聖心聖堂'), x:8.1, y:47.0 },
 
 ].map(b => {
   const plans = b.planKey ? floorPlans[b.planKey] : {};
@@ -987,17 +989,17 @@ onLanguageChange(() => {
 // Item format: { name, location, hours?, phone?, image } — text fields are a string or L(ko, en, zh, ja).
 // hours: one line per time slot, separated by \n (alignment is handled by CSS, not by padding characters).
 const PLACE = {
-  kim:      L('김수환관 (K관)', 'Kim Sou-hwan Hall (K)', '金寿焕馆（K馆）', '金寿煥館（K館）'),
+  kim:      L('김수환관 (K관)', 'Kim Sou-hwan Hall (K)', '金寿焕馆（K馆）', 'キム・スファン館（K館）'),
   stephano: L('스테파노관', 'Stephano Hall', '斯德望馆', 'ステファノ館'),
-  andrea:   L('안드레아관', 'Andrea Hall', '安德肋馆', 'アンドレア館'),
+  andrea:   L('안드레아관', 'Andreas Dormitory', '安德烈宿舍', 'アンドレア寮'),
   nicholls: L('니콜스관 (N관)', 'Nicholls Hall (N)', '尼科尔斯馆（N馆）', 'ニコルス館（N館）'),
-  dasol:    L('다솔관 (D관)', 'Dasol Hall (D)', '多率馆（D馆）', 'タソル館（D館）'),
-  student:  L('학생미래인재관 (B관)', 'Student Future Talent Hall (B)', '学生未来人才馆（B馆）', '学生未来人材館（B館）'),
-  mikael:   L('미카엘관', 'Michael Hall', '弥额尔馆', 'ミカエル館'),
-  library:  L('중앙도서관 (베리타스관)', 'Central Library (Veritas Hall)', '中央图书馆（维理塔斯馆）', '中央図書館（ヴェリタス館）'),
+  dasol:    L('다솔관 (D관)', 'Dasol Hall (D)', '达索尔馆（D馆）', 'ダソル館（D館）'),
+  student:  L('학생미래인재관 (B관)', 'Sophie Barat Hall (B)', '索菲·巴拉馆（B馆）', 'ソフィー・バラ館（B館）'),
+  mikael:   L('미카엘관', 'Michael Hall', '米迦勒馆', 'ミカエル館'),
+  library:  L('중앙도서관 (베리타스관)', 'Central Library (Veritas Hall)', '中央图书馆（维里塔斯馆）', '中央図書館（ヴェリタス館）'),
   pharmacy: L('약학관 (NP관)', 'Pharmacy Hall (NP)', '药学馆（NP馆）', '薬学館（NP館）'),
   concert:  L('콘서트홀 (CH관)', 'Concert Hall (CH)', '音乐厅（CH馆）', 'コンサートホール（CH館）'),
-  seongsim: L('성심관 (SH관)', 'Seongsim Hall (SH)', '圣心馆（SH馆）', '聖心館（SH館）')
+  seongsim: L('성심관 (SH관)', 'Songsim Hall (SH)', '圣心馆（SH馆）', '聖心館（SH館）')
 };
 const facilityCategories = {
   cafe: { titleKey: 'facility.cafe', items: [
@@ -1014,12 +1016,12 @@ const facilityCategories = {
   },
   {
     name: "GOURMET PLACE X PAUL BASSETT",
-    location: L('김수환관 1층 카페 멘사 (Café Mensa) 내부', 'Inside Café Mensa, 1F, Kim Sou-hwan Hall', '金寿焕馆1层 Café Mensa 内', '金寿煥館1階 Café Mensa 内'),
+    location: L('김수환관 1층 카페 멘사 (Café Mensa) 내부', 'Inside Café Mensa, 1F, Kim Sou-hwan Hall', '金寿焕馆1层 Café Mensa 内', 'キム・スファン館1階 Café Mensa 内'),
     image: "./assets/facilities/paul-bassett-kim.webp"
   },
   {
     name: "CLUB 1847",
-    location: L('안드레아관 1층', 'Andrea Hall, 1F', '安德肋馆1层', 'アンドレア館1階'),
+    location: L('안드레아관 1층', 'Andreas Dormitory, 1F', '安德烈宿舍1层', 'アンドレア寮1階'),
     hours: "08:00~18:30",
     image: "./assets/facilities/club1847.webp"
   },
@@ -1031,7 +1033,7 @@ const facilityCategories = {
   },
   {
     name: "GOURMET PLACE X PAUL BASSETT",
-    location: L('학생미래인재관 2층', 'Student Future Talent Hall, 2F', '学生未来人才馆2层', '学生未来人材館2階'),
+    location: L('학생미래인재관 2층', 'Sophie Barat Hall, 2F', '索菲·巴拉馆2层', 'ソフィー・バラ館2階'),
     hours: L(
       '월요일~토요일 08:00~18:00\n라스트오더 17:30\n일요일 휴무',
       'Mon–Sat 08:00–18:00\nLast order 17:30\nClosed on Sundays',
@@ -1049,20 +1051,20 @@ const facilityCategories = {
   restaurant: { titleKey: 'facility.restaurant', items: [
   {
     name: L('카페 멘사 (Café Mensa)', 'Café Mensa', 'Café Mensa', 'Café Mensa'),
-    location: L('김수환관 1층', 'Kim Sou-hwan Hall, 1F', '金寿焕馆1层', '金寿煥館1階'),
+    location: L('김수환관 1층', 'Kim Sou-hwan Hall, 1F', '金寿焕馆1层', 'キム・スファン館1階'),
     hours: "10:30~14:30",
     image: "./assets/facilities/cafe-mensa.webp"
   },
   {
     name: L('카페 보나 (Café Bona)', 'Café Bona', 'Café Bona', 'Café Bona'),
-    location: L('학생미래인재관 1층', 'Student Future Talent Hall, 1F', '学生未来人才馆1层', '学生未来人材館1階'),
+    location: L('학생미래인재관 1층', 'Sophie Barat Hall, 1F', '索菲·巴拉馆1层', 'ソフィー・バラ館1階'),
     hours: L('중식 11:30~14:00', 'Lunch 11:30–14:00', '午餐 11:30~14:00', '昼食 11:30~14:00'),
     image: "./assets/facilities/cafe-bona.webp",
     phone: "02-2164-4729"
   },
   {
     name: L('부온 프란조 (Buon Pranzo)', 'Buon Pranzo', 'Buon Pranzo', 'Buon Pranzo'),
-    location: L('학생미래인재관 2층', 'Student Future Talent Hall, 2F', '学生未来人才馆2层', '学生未来人材館2階'),
+    location: L('학생미래인재관 2층', 'Sophie Barat Hall, 2F', '索菲·巴拉馆2层', 'ソフィー・バラ館2階'),
     hours: L(
       '조식 08:00~09:30\n중식 11:30~14:00\n석식 17:30~19:00',
       'Breakfast 08:00–09:30\nLunch 11:30–14:00\nDinner 17:30–19:00',
@@ -1101,12 +1103,12 @@ const facilityCategories = {
   convenience: { titleKey: 'facility.convenience', items: [
   {
     name: L('이마트24', 'emart24', 'emart24', 'emart24'),
-    location: L('김수환관(K관) 1층 카페 멘사 내부', 'Inside Café Mensa, 1F, Kim Sou-hwan Hall (K)', '金寿焕馆（K馆）1层 Café Mensa 内', '金寿煥館（K館）1階 Café Mensa 内'),
+    location: L('김수환관(K관) 1층 카페 멘사 내부', 'Inside Café Mensa, 1F, Kim Sou-hwan Hall (K)', '金寿焕馆（K馆）1层 Café Mensa 内', 'キム・スファン館（K館）1階 Café Mensa 内'),
     image: "./assets/facilities/emart24-kim.webp"
   },
   {
     name: "GS25",
-    location: L('학생미래인재관 (B관) 1층', 'Student Future Talent Hall (B), 1F', '学生未来人才馆（B馆）1层', '学生未来人材館（B館）1階'),
+    location: L('학생미래인재관 (B관) 1층', 'Sophie Barat Hall (B), 1F', '索菲·巴拉馆（B馆）1层', 'ソフィー・バラ館（B館）1階'),
     image: "./assets/facilities/gs25-student.webp"
   }
 ] }
@@ -1210,6 +1212,7 @@ const shortcutRoutes = [
     "id": "n-easy",
     "buildingId": 7,
     "type": "easy",
+    "walkSeconds": 150,
     "points": [
       [
         20.684,
@@ -1270,6 +1273,7 @@ const shortcutRoutes = [
     "id": "n-fast",
     "buildingId": 7,
     "type": "fast",
+    "walkSeconds": 120,
     "points": [
       [
         21.781,
@@ -1330,6 +1334,7 @@ const shortcutRoutes = [
     "id": "l-easy",
     "buildingId": 15,
     "type": "easy",
+    "walkSeconds": 420,
     "points": [
       [
         21.574,
@@ -1458,6 +1463,7 @@ const shortcutRoutes = [
     "id": "l-fast",
     "buildingId": 15,
     "type": "fast",
+    "walkSeconds": 240,
     "points": [
       [
         22.703,
@@ -1542,6 +1548,7 @@ const shortcutRoutes = [
     "id": "np-easy",
     "buildingId": 17,
     "type": "easy",
+    "walkSeconds": 510,
     "points": [
       [
         21.15,
@@ -1714,175 +1721,45 @@ const shortcutRoutes = [
     "id": "np-fast",
     "buildingId": 17,
     "type": "fast",
+    "walkSeconds": 330,
     "points": [
-      [
-        21.947,
-        67.176
-      ],
-      [
-        23.805,
-        65.458
-      ],
-      [
-        24.159,
-        63.004
-      ],
-      [
-        23.805,
-        61.593
-      ],
-      [
-        22.566,
-        60.673
-      ],
-      [
-        20.619,
-        60.121
-      ],
-      [
-        20.088,
-        59.262
-      ],
-      [
-        20.354,
-        57.053
-      ],
-      [
-        20.973,
-        54.538
-      ],
-      [
-        21.681,
-        52.145
-      ],
-      [
-        22.389,
-        49.691
-      ],
-      [
-        23.894,
-        48.771
-      ],
-      [
-        26.549,
-        48.219
-      ],
-      [
-        29.469,
-        48.158
-      ],
-      [
-        33.451,
-        48.403
-      ],
-      [
-        37.434,
-        48.465
-      ],
-      [
-        38.584,
-        48.096
-      ],
-      [
-        38.673,
-        46.808
-      ],
-      [
-        38.496,
-        44.109
-      ],
-      [
-        38.673,
-        41.532
-      ],
-      [
-        38.761,
-        39.078
-      ],
-      [
-        39.646,
-        36.563
-      ],
-      [
-        40.265,
-        33.312
-      ],
-      [
-        40.619,
-        30.428
-      ],
-      [
-        41.593,
-        28.895
-      ],
-      [
-        42.832,
-        28.404
-      ],
-      [
-        47.257,
-        28.404
-      ],
-      [
-        52.124,
-        28.711
-      ],
-      [
-        57.434,
-        29.324
-      ],
-      [
-        61.416,
-        29.815
-      ],
-      [
-        66.726,
-        30.06
-      ],
-      [
-        72.124,
-        30.306
-      ],
-      [
-        73.894,
-        29.631
-      ],
-      [
-        74.336,
-        28.22
-      ],
-      [
-        74.159,
-        26.993
-      ],
-      [
-        73.097,
-        26.134
-      ],
-      [
-        71.239,
-        25.152
-      ],
-      [
-        70.442,
-        24.232
-      ],
-      [
-        70.531,
-        21.41
-      ],
-      [
-        69.823,
-        20.92
-      ],
-      [
-        68.407,
-        20.613
-      ]
+      [21.947, 67.176],
+      [24.484, 66.755],
+      [29.693, 65.185],
+      [35.575, 63.439],
+      [40.448, 61.52],
+      [42.717, 59.077],
+      [45.238, 55.587],
+      [48.178, 51.515],
+      [51.119, 48.025],
+      [54.06, 45.116],
+      [56.581, 42.789],
+      [59.101, 40.463],
+      [62.462, 38.717],
+      [65.823, 37.089],
+      [69.184, 35.518],
+      [71.705, 33.191],
+      [73.637, 30.574],
+      [74.393, 27.956],
+      [73.805, 26.095],
+      [72.125, 24.466],
+      [70.612, 23.012],
+      [70.024, 21.558],
+      [70.024, 20.86]
     ],
-    "stops": [15]
+    "stops": []
   }
 ];
+
+// Localized route diagrams. Contract: a translated diagram has the same file name as the Korean one,
+// placed in a subfolder named after the language (guide/en/l-fast-1.webp). For languages listed here the
+// translated file is tried first; if a file is missing, the Korean diagram is shown instead (see 'error' below).
+const GUIDE_DIAGRAM_LANGS = new Set(['en', 'zh', 'ja']);
+function localizedDiagram(path) {
+  const base = tr(path);
+  if (!GUIDE_DIAGRAM_LANGS.has(currentLang) || !base.includes('/shortcuts/guide/')) return base;
+  return base.replace('/shortcuts/guide/', `/shortcuts/guide/${currentLang}/`);
+}
 
 // Step guides shown while the cat walks a shortcut.
 // Contract: keyed by shortcutRoutes[].id. Each step becomes current when the cat reaches point index `from`
@@ -1890,29 +1767,56 @@ const shortcutRoutes = [
 // title / description / tip / diagram accept a string or L(ko, en, zh, ja).
 // Steps that are identical across routes are defined once here and spread into each route.
 const sharedGuideSteps = {
+  rightSidewalk: {
+    title: L('정문에서 오른쪽 인도로', 'Right sidewalk from the Main Gate', '从正门走右侧人行道', '正門から右側の歩道へ'),
+    description: L(
+      '정문으로 들어와 중앙도서관 방향으로 올라가요. 이때 차도를 왼쪽에 두고 오른쪽 인도를 따라 걸어요.',
+      'Enter through the main gate and head up toward the Central Library. Keep the road on your left and walk along the right sidewalk.',
+      '从正门进入，向中央图书馆方向往上走。让车道在左手边，沿右侧人行道走。',
+      '正門から入り、中央図書館の方向へ上ります。車道を左手に見ながら右側の歩道を歩きます。'
+    )
+  },
+  leftSidewalk: {
+    title: L('학생미래인재관부터 왼쪽 인도로', 'Left sidewalk from the Sophie Barat Hall', '从索菲·巴拉馆起走左侧人行道', 'ソフィー・バラ館から左側の歩道へ'),
+    description: L(
+      '학생미래인재관이 보이면, 이곳부터는 차도 왼쪽 인도를 따라 올라가요.',
+      'When you see the Sophie Barat Hall, continue up along the sidewalk on the left side of the road.',
+      '看到索菲·巴拉馆后，从这里开始沿车道左侧的人行道往上走。',
+      'ソフィー・バラ館が見えたら、ここからは車道の左側の歩道を上ります。'
+    )
+  },
+  straightToLibrary: {
+    title: L('중앙도서관까지 직진', 'Straight on to the Central Library', '直走到中央图书馆', '中央図書館まで直進'),
+    description: L(
+      '학생미래인재관을 지나 차도를 오른쪽에 두고 인도를 쭉 따라 올라가면 중앙도서관에 도착해요.',
+      'Pass the Sophie Barat Hall and keep walking up the sidewalk with the road on your right to reach the Central Library.',
+      '经过索菲·巴拉馆，让车道在右手边，沿人行道一直往上走就到中央图书馆。',
+      'ソフィー・バラ館を過ぎ、車道を右手に見ながら歩道をまっすぐ上ると中央図書館に到着します。'
+    )
+  },
   kimElevatorTo4F: {
-    title: L('정문에서 김수환관으로', 'Main Gate to Kim Sou-hwan Hall', '从正门到金寿焕馆', '正門から金寿煥館へ'),
+    title: L('정문에서 김수환관으로', 'Main Gate to Kim Sou-hwan Hall', '从正门到金寿焕馆', '正門からキム・スファン館へ'),
     description: L(
       '정문으로 들어와 김수환관(K관) 1층에서 엘리베이터를 타고 4층으로 올라가요.',
       'Enter through the main gate and take the elevator from the 1st floor of Kim Sou-hwan Hall (K) up to 4F.',
       '从正门进入，在金寿焕馆（K馆）1层乘电梯上到4层。',
-      '正門から入り、金寿煥館（K館）1階からエレベーターで4階へ上がります。'
+      '正門から入り、キム・スファン館（K館）1階からエレベーターで4階へ上がります。'
     )
   },
   kimToMaria: {
-    title: L('김수환관 4층에서 마리아관 1층으로', 'Kim Sou-hwan Hall 4F to Maria Hall 1F', '从金寿焕馆4层到玛利亚馆1层', '金寿煥館4階からマリア館1階へ'),
+    title: L('김수환관 4층에서 마리아관 1층으로', 'Kim Sou-hwan Hall 4F to Maria Hall 1F', '从金寿焕馆4层到玛利亚馆1层', 'キム・スファン館4階からマリア館1階へ'),
     description: L(
       '밖으로 나와 안드레아 기숙사 옆길을 따라 마리아관(M관) 1층으로 들어가요.',
-      'Go outside and follow the path beside Andrea Dormitory into the 1st floor of Maria Hall (M).',
-      '走到室外，沿安德肋宿舍旁的小路进入玛利亚馆（M馆）1层。',
+      'Go outside and follow the path beside Andreas Dormitory into the 1st floor of Maria Hall (M).',
+      '走到室外，沿安德烈宿舍旁的小路进入玛利亚馆（M馆）1层。',
       '外に出て、アンドレア寮横の道に沿ってマリア館（M館）1階に入ります。'
     )
   },
   mariaBridge: {
-    title: L('마리아관 4층 연결통로', 'Maria Hall 4F connecting bridge', '玛利亚馆4层连廊', 'マリア館4階の連絡通路'),
+    title: L('마리아관 4층 연결통로', 'Maria Hall 4F connecting passageway', '玛利亚馆4层连廊', 'マリア館4階の連絡通路'),
     description: L(
       '마리아관 1층에서 엘리베이터를 타고 4층으로 올라가요. 연결통로를 건너면 니콜스관(N관) 4층이에요.',
-      'Take the elevator from the 1st floor of Maria Hall to 4F. Cross the connecting bridge to reach 4F of Nicholls Hall (N).',
+      'Take the elevator from the 1st floor of Maria Hall to 4F. Cross the connecting passageway to reach 4F of Nicholls Hall (N).',
       '在玛利亚馆1层乘电梯上到4层。穿过连廊就是尼科尔斯馆（N馆）4层。',
       'マリア館1階からエレベーターで4階へ上がります。連絡通路を渡るとニコルス館（N館）4階です。'
     )
@@ -1928,7 +1832,7 @@ const sharedGuideSteps = {
   }
 };
 const guideTitles = {
-  gateToKim: L('정문에서 김수환관으로', 'Main Gate to Kim Sou-hwan Hall', '从正门到金寿焕馆', '正門から金寿煥館へ'),
+  gateToKim: L('정문에서 김수환관으로', 'Main Gate to Kim Sou-hwan Hall', '从正门到金寿焕馆', '正門からキム・スファン館へ'),
   rampRight: L('경사로를 올라 우회전', 'Up the ramp, then turn right', '走上坡道后右转', 'スロープを上って右折'),
   libraryToPharmacy: L('중앙도서관 옆길로 약학관까지', 'Along the library to the Pharmacy Hall', '沿中央图书馆旁小路到药学馆', '中央図書館横の道から薬学館へ')
 };
@@ -1945,46 +1849,46 @@ const shortcutGuides = {
         '정문으로 들어와 김수환관(K관) 1층으로 이동해요.',
         'Enter through the main gate and go to the 1st floor of Kim Sou-hwan Hall (K).',
         '从正门进入，前往金寿焕馆（K馆）1层。',
-        '正門から入り、金寿煥館（K館）1階へ向かいます。'
+        '正門から入り、キム・スファン館（K館）1階へ向かいます。'
       ), diagram: "./assets/shortcuts/guide/n-easy-1.webp" },
       { from: 5, title: L('엘리베이터로 4층까지', 'Take the elevator to 4F', '乘电梯到4层', 'エレベーターで4階へ'), description: L(
         '김수환관 1층에서 엘리베이터를 타고 4층에서 내려요.',
         'From the 1st floor of Kim Sou-hwan Hall, take the elevator and get off at 4F.',
         '在金寿焕馆1层乘电梯，在4层下。',
-        '金寿煥館1階でエレベーターに乗り、4階で降ります。'
+        'キム・スファン館1階でエレベーターに乗り、4階で降ります。'
       ), diagram: "./assets/shortcuts/guide/n-easy-2.webp" },
       { from: 6, title: L('외부 길을 따라 니콜스관으로', 'Follow the outdoor path to Nicholls Hall', '沿室外道路前往尼科尔斯馆', '屋外の道を通ってニコルス館へ'), description: L(
         '김수환관 4층에서 밖으로 나와 표시된 길을 따라 니콜스관(N관)으로 이동해요.',
         'Exit Kim Sou-hwan Hall on 4F and follow the marked path to Nicholls Hall (N).',
         '从金寿焕馆4层出来，沿标示的路线前往尼科尔斯馆（N馆）。',
-        '金寿煥館4階から外に出て、表示された道に沿ってニコルス館（N館）へ向かいます。'
+        'キム・スファン館4階から外に出て、表示された道に沿ってニコルス館（N館）へ向かいます。'
       ), diagram: "./assets/shortcuts/guide/n-easy-3.webp" }
     ]
   },
   "n-fast": {
     tip: L(
       '신데렐라 계단을 다 오르면\n안드레아 기숙사와 니콜스관 사이 길로 가요!',
-      'Once you reach the top of the Cinderella Stairs,\ntake the path between Andrea Dormitory and Nicholls Hall!',
-      '爬完灰姑娘台阶后，\n走安德肋宿舍和尼科尔斯馆之间的路！',
+      'Once you reach the top of the Cinderella Stairs,\ntake the path between Andreas Dormitory and Nicholls Hall!',
+      '爬完灰姑娘阶梯后，\n走安德烈宿舍和尼科尔斯馆之间的路！',
       'シンデレラ階段を上りきったら、\nアンドレア寮とニコルス館の間の道へ！'
     ),
     steps: [
       { from: 0, title: guideTitles.gateToKim, description: L(
         '정문으로 들어와 김수환관(K관)을 향해 걸어가요. 건물 중간에 있는 신데렐라 계단 쪽으로 가요.',
         'Enter through the main gate and walk toward Kim Sou-hwan Hall (K). Head for the Cinderella Stairs in the middle of the building.',
-        '从正门进入，朝金寿焕馆（K馆）走。前往建筑中间的灰姑娘台阶。',
-        '正門から入り、金寿煥館（K館）に向かって歩きます。建物の中ほどにあるシンデレラ階段へ向かいます。'
+        '从正门进入，朝金寿焕馆（K馆）走。前往建筑中间的灰姑娘阶梯。',
+        '正門から入り、キム・スファン館（K館）に向かって歩きます。建物の中ほどにあるシンデレラ階段へ向かいます。'
       ), diagram: "./assets/shortcuts/guide/n-fast-1.webp" },
-      { from: 5, title: L('신데렐라 계단 오르기', 'Climb the Cinderella Stairs', '登上灰姑娘台阶', 'シンデレラ階段を上る'), description: L(
+      { from: 5, title: L('신데렐라 계단 오르기', 'Climb the Cinderella Stairs', '登上灰姑娘阶梯', 'シンデレラ階段を上る'), description: L(
         '김수환관 중간의 신데렐라 계단을 끝까지 올라가요. 계단 위에서 안드레아 기숙사 옆길로 이어져요.',
-        'Climb the Cinderella Stairs in the middle of Kim Sou-hwan Hall all the way up. At the top, it connects to the path beside Andrea Dormitory.',
-        '沿金寿焕馆中间的灰姑娘台阶一直走到顶。台阶上方连接安德肋宿舍旁的小路。',
-        '金寿煥館の中ほどにあるシンデレラ階段を最後まで上ります。階段の上はアンドレア寮横の道につながっています。'
+        'Climb the Cinderella Stairs in the middle of Kim Sou-hwan Hall all the way up. At the top, it connects to the path beside Andreas Dormitory.',
+        '沿金寿焕馆中间的灰姑娘阶梯一直走到顶。台阶上方连接安德烈宿舍旁的小路。',
+        'キム・スファン館の中ほどにあるシンデレラ階段を最後まで上ります。階段の上はアンドレア寮横の道につながっています。'
       ), diagram: "./assets/shortcuts/guide/n-fast-2.webp" },
       { from: 7, title: L('기숙사 옆길로 니콜스관까지', 'Along the dormitory to Nicholls Hall', '沿宿舍旁小路到尼科尔斯馆', '寮の横の道からニコルス館へ'), description: L(
         '안드레아 기숙사를 오른쪽에 두고 걸어요. 기숙사 모퉁이에서 오른쪽으로 돌아 두 건물 사이 길을 따라가요. 왼쪽으로 꺾으면 니콜스관에 도착해요.',
-        "Walk with Andrea Dormitory on your right. Turn right at the dormitory's corner and follow the path between the two buildings. Turn left and you'll reach Nicholls Hall.",
-        '让安德肋宿舍在右手边继续走。在宿舍拐角处右转，沿两栋楼之间的路走。向左转即可到达尼科尔斯馆。',
+        "Walk with Andreas Dormitory on your right. Turn right at the dormitory's corner and follow the path between the two buildings. Turn left and you'll reach Nicholls Hall.",
+        '让安德烈宿舍在右手边继续走。在宿舍拐角处右转，沿两栋楼之间的路走。向左转即可到达尼科尔斯馆。',
         'アンドレア寮を右手に見ながら歩きます。寮の角を右に曲がり、2つの建物の間の道を進みます。左に曲がるとニコルス館に到着します。'
       ), diagram: "./assets/shortcuts/guide/n-fast-3.webp" }
     ]
@@ -1994,7 +1898,7 @@ const shortcutGuides = {
       '김수환관과 마리아관에서 한 번씩,\n엘리베이터를 두 번 타는 길이에요!',
       "You'll ride the elevator twice —\nonce in Kim Sou-hwan Hall and once in Maria Hall!",
       '在金寿焕馆和玛利亚馆各乘一次，\n共乘两次电梯的路线！',
-      '金寿煥館とマリア館で1回ずつ、\nエレベーターに2回乗る道です！'
+      'キム・スファン館とマリア館で1回ずつ、\nエレベーターに2回乗る道です！'
     ),
     steps: [
       { from: 0, ...sharedGuideSteps.kimElevatorTo4F, diagram: "./assets/shortcuts/guide/l-easy-1.webp" },
@@ -2003,38 +1907,23 @@ const shortcutGuides = {
       { from: 16, ...sharedGuideSteps.nichollsCorridor, diagram: "./assets/shortcuts/guide/l-easy-4.webp" },
       { from: 18, title: guideTitles.rampRight, description: L(
         '다솔관과 학생미래인재관 사이의 경사로를 올라가요. 경사로 끝에서 오른쪽으로 꺾어 쭉 가면 도서관이에요.',
-        'Go up the ramp between Dasol Hall and the Student Future Talent Hall. Turn right at the top and keep going to reach the library.',
-        '沿多率馆和学生未来人才馆之间的坡道上行。在坡道尽头右转，一直走就是图书馆。',
-        'タソル館と学生未来人材館の間のスロープを上ります。スロープの先で右に曲がり、まっすぐ進むと図書館です。'
+        'Go up the ramp between Dasol Hall and the Sophie Barat Hall. Turn right at the top and keep going to reach the library.',
+        '沿达索尔馆和索菲·巴拉馆之间的坡道上行。在坡道尽头右转，一直走就是图书馆。',
+        'ダソル館とソフィー・バラ館の間のスロープを上ります。スロープの先で右に曲がり、まっすぐ進むと図書館です。'
       ), diagram: "./assets/shortcuts/guide/l-easy-5.webp" }
     ]
   },
   "l-fast": {
     tip: L(
       '정문에서는 오른쪽 인도로,\n학생미래인재관부터는 왼쪽 인도로 걸어요!',
-      'Use the right sidewalk from the main gate,\nthen the left sidewalk from the Student Future Talent Hall!',
-      '从正门走右侧人行道，\n到学生未来人才馆后改走左侧人行道！',
-      '正門からは右側の歩道を、\n学生未来人材館からは左側の歩道を歩きます！'
+      'Use the right sidewalk from the main gate,\nthen the left sidewalk from the Sophie Barat Hall!',
+      '从正门走右侧人行道，\n到索菲·巴拉馆后改走左侧人行道！',
+      '正門からは右側の歩道を、\nソフィー・バラ館からは左側の歩道を歩きます！'
     ),
     steps: [
-      { from: 0, title: L('정문에서 오른쪽 인도로', 'Right sidewalk from the Main Gate', '从正门走右侧人行道', '正門から右側の歩道へ'), description: L(
-        '정문으로 들어와 중앙도서관 방향으로 올라가요. 이때 차도를 왼쪽에 두고 오른쪽 인도를 따라 걸어요.',
-        'Enter through the main gate and head up toward the Central Library. Keep the road on your left and walk along the right sidewalk.',
-        '从正门进入，向中央图书馆方向往上走。让车道在左手边，沿右侧人行道走。',
-        '正門から入り、中央図書館の方向へ上ります。車道を左手に見ながら右側の歩道を歩きます。'
-      ), diagram: "./assets/shortcuts/guide/l-fast-1.webp" },
-      { from: 10, title: L('학생미래인재관부터 왼쪽 인도로', 'Left sidewalk from the Student Future Talent Hall', '从学生未来人才馆起走左侧人行道', '学生未来人材館から左側の歩道へ'), description: L(
-        '학생미래인재관이 보이면, 이곳부터는 차도 왼쪽 인도를 따라 올라가요.',
-        'When you see the Student Future Talent Hall, continue up along the sidewalk on the left side of the road.',
-        '看到学生未来人才馆后，从这里开始沿车道左侧的人行道往上走。',
-        '学生未来人材館が見えたら、ここからは車道の左側の歩道を上ります。'
-      ), diagram: "./assets/shortcuts/guide/l-fast-2.webp" },
-      { from: 14, title: L('중앙도서관까지 직진', 'Straight on to the Central Library', '直走到中央图书馆', '中央図書館まで直進'), description: L(
-        '학생미래인재관을 지나 차도를 오른쪽에 두고 인도를 쭉 따라 올라가면 중앙도서관에 도착해요.',
-        'Pass the Student Future Talent Hall and keep walking up the sidewalk with the road on your right to reach the Central Library.',
-        '经过学生未来人才馆，让车道在右手边，沿人行道一直往上走就到中央图书馆。',
-        '学生未来人材館を過ぎ、車道を右手に見ながら歩道をまっすぐ上ると中央図書館に到着します。'
-      ), diagram: "./assets/shortcuts/guide/l-fast-3.webp" }
+      { from: 0, ...sharedGuideSteps.rightSidewalk, diagram: "./assets/shortcuts/guide/l-fast-1.webp" },
+      { from: 10, ...sharedGuideSteps.leftSidewalk, diagram: "./assets/shortcuts/guide/l-fast-2.webp" },
+      { from: 14, ...sharedGuideSteps.straightToLibrary, diagram: "./assets/shortcuts/guide/l-fast-3.webp" }
     ]
   },
   "np-easy": {
@@ -2051,9 +1940,9 @@ const shortcutGuides = {
       { from: 18, ...sharedGuideSteps.nichollsCorridor, diagram: "./assets/shortcuts/guide/np-easy-4.webp" },
       { from: 20, title: guideTitles.rampRight, description: L(
         '다솔관과 학생미래인재관 사이의 경사로를 올라가요. 경사로 끝에서 오른쪽으로 꺾어 중앙도서관 쪽으로 가요.',
-        'Go up the ramp between Dasol Hall and the Student Future Talent Hall. Turn right at the top and head toward the Central Library.',
-        '沿多率馆和学生未来人才馆之间的坡道上行。在坡道尽头右转，朝中央图书馆方向走。',
-        'タソル館と学生未来人材館の間のスロープを上ります。スロープの先で右に曲がり、中央図書館の方へ向かいます。'
+        'Go up the ramp between Dasol Hall and the Sophie Barat Hall. Turn right at the top and head toward the Central Library.',
+        '沿达索尔馆和索菲·巴拉馆之间的坡道上行。在坡道尽头右转，朝中央图书馆方向走。',
+        'ダソル館とソフィー・バラ館の間のスロープを上ります。スロープの先で右に曲がり、中央図書館の方へ向かいます。'
       ), diagram: "./assets/shortcuts/guide/np-easy-5.webp" },
       { from: 28, title: guideTitles.libraryToPharmacy, description: L(
         '중앙도서관 앞을 지나 건물 오른편 사이길을 따라가요. 주차장(P) 옆을 지나면 약학관에 도착해요.',
@@ -2065,38 +1954,16 @@ const shortcutGuides = {
   },
   "np-fast": {
     tip: L(
-      '김수환관에서는 신데렐라 계단을,\n마리아관에서는 4층행 엘리베이터를 이용해요!',
-      'Take the Cinderella Stairs at Kim Sou-hwan Hall\nand the elevator to 4F at Maria Hall!',
-      '在金寿焕馆走灰姑娘台阶，\n在玛利亚馆乘电梯到4层！',
-      '金寿煥館ではシンデレラ階段を、\nマリア館では4階行きのエレベーターを使います！'
+      '정문에서는 오른쪽 인도로, 학생미래인재관부터는 왼쪽 인도로 걸어요!\n중앙도서관을 지나 오른편 사이길로 들어가면 약학관에 도착해요!',
+      'Use the right sidewalk from the main gate, then the left sidewalk from the Sophie Barat Hall!\nPast the Central Library, take the path on the right to reach the Pharmacy Hall!',
+      '从正门走右侧人行道，到索菲·巴拉馆后改走左侧人行道！\n经过中央图书馆后走进右侧小路，即可到达药学馆！',
+      '正門からは右側の歩道を、ソフィー・バラ館からは左側の歩道を歩きます！\n中央図書館を過ぎて右側の小道に入ると薬学館に到着します！'
     ),
     steps: [
-      { from: 0, title: L('김수환관 신데렐라 계단', 'Cinderella Stairs at Kim Sou-hwan Hall', '金寿焕馆灰姑娘台阶', '金寿煥館のシンデレラ階段'), description: L(
-        '정문에서 김수환관 쪽으로 걸어가요. 건물 중간에 있는 신데렐라 계단을 끝까지 올라가요.',
-        'Walk from the main gate toward Kim Sou-hwan Hall. Climb the Cinderella Stairs in the middle of the building all the way up.',
-        '从正门朝金寿焕馆走。沿建筑中间的灰姑娘台阶一直走到顶。',
-        '正門から金寿煥館の方へ歩きます。建物の中ほどにあるシンデレラ階段を最後まで上ります。'
-      ), diagram: "./assets/shortcuts/guide/np-fast-1.webp" },
-      { from: 8, title: L('기숙사 옆길을 따라 마리아관 1층으로', 'Along the dormitory to Maria Hall 1F', '沿宿舍旁小路到玛利亚馆1层', '寮の横の道からマリア館1階へ'), description: L(
-        '계단 위에서 안드레아 기숙사를 오른쪽에 두고 걸어요. 기숙사를 끼고 오른쪽으로 돌아 마리아관 1층으로 들어가요.',
-        'At the top of the stairs, walk with Andrea Dormitory on your right. Turn right around the dormitory and enter the 1st floor of Maria Hall.',
-        '在台阶上方，让安德肋宿舍在右手边继续走。绕过宿舍右转，进入玛利亚馆1层。',
-        '階段の上でアンドレア寮を右手に見ながら歩きます。寮に沿って右に曲がり、マリア館1階に入ります。'
-      ), diagram: "./assets/shortcuts/guide/np-fast-2.webp" },
-      { from: 15, title: L('마리아관에서 니콜스관으로', 'Maria Hall to Nicholls Hall', '从玛利亚馆到尼科尔斯馆', 'マリア館からニコルス館へ'), description: L(
-        '마리아관 1층에서 엘리베이터를 타고 4층에서 내려요. 같은 층의 연결통로를 건너면 니콜스관 4층이에요.',
-        'Take the elevator from the 1st floor of Maria Hall and get off at 4F. Cross the connecting bridge on the same floor to reach 4F of Nicholls Hall.',
-        '在玛利亚馆1层乘电梯，在4层下。穿过同层的连廊就是尼科尔斯馆4层。',
-        'マリア館1階でエレベーターに乗り、4階で降ります。同じ階の連絡通路を渡るとニコルス館4階です。'
-      ), diagram: "./assets/shortcuts/guide/np-fast-3.webp" },
-      { from: 18, ...sharedGuideSteps.nichollsCorridor, diagram: "./assets/shortcuts/guide/np-fast-4.webp" },
-      { from: 20, title: guideTitles.rampRight, description: L(
-        '출구를 나와 다솔관은 왼쪽, 학생미래인재관은 오른쪽에 두고 경사로를 올라요. 끝에서 우회전해요.',
-        'After the exit, go up the ramp with Dasol Hall on your left and the Student Future Talent Hall on your right. Turn right at the end.',
-        '出口出来后，让多率馆在左、学生未来人才馆在右，沿坡道上行。在尽头右转。',
-        '出口を出たら、タソル館を左手、学生未来人材館を右手にしてスロープを上ります。突き当たりで右折します。'
-      ), diagram: "./assets/shortcuts/guide/np-fast-5.webp" },
-      { from: 28, title: guideTitles.libraryToPharmacy, description: L(
+      { from: 0, ...sharedGuideSteps.rightSidewalk, diagram: "./assets/shortcuts/guide/l-fast-1.webp" },
+      { from: 8, ...sharedGuideSteps.leftSidewalk, diagram: "./assets/shortcuts/guide/l-fast-2.webp" },
+      { from: 11, ...sharedGuideSteps.straightToLibrary, diagram: "./assets/shortcuts/guide/l-fast-3.webp" },
+      { from: 13, title: guideTitles.libraryToPharmacy, description: L(
         '중앙도서관 앞을 지나 오른편 사이길로 들어가요. 도서관을 왼쪽에 두고 주차장 옆길을 따라가면 약학관이에요.',
         'Pass in front of the Central Library and turn into the path on the right. Keep the library on your left and follow the path beside the parking lot to reach the Pharmacy Hall.',
         '经过中央图书馆前，进入右侧的小路。让图书馆在左手边，沿停车场旁的小路走就是药学馆。',
@@ -2122,7 +1989,8 @@ function showGuideStep(i) {
   shortcutGuideCount.textContent = t('guide.count', { current: pad2(i + 1), total: pad2(total) });
   shortcutGuideTitle.textContent = tr(step.title);
   shortcutGuideDesc.textContent = tr(step.description);
-  const diagram = tr(step.diagram);
+  const diagram = localizedDiagram(step.diagram), koreanDiagram = tr(step.diagram);
+  shortcutGuideDiagram.dataset.fallback = diagram !== koreanDiagram ? koreanDiagram : '';
   if (shortcutGuideDiagram.getAttribute('src') !== diagram) shortcutGuideDiagram.src = diagram;
   shortcutGuideDiagram.alt = t('guide.diagramAlt', { title: tr(step.title) });
   shortcutGuideSteps.querySelectorAll('button').forEach((b, n) => {
@@ -2182,6 +2050,13 @@ function refreshGuideTexts() {
   shortcutGuideTipText.textContent = tr(activeGuide.tip);
   setGuideExpanded(shortcutGuideToggle.getAttribute('aria-expanded') === 'true');
 }
+// A missing translated diagram degrades to the Korean one (once), instead of leaving an empty box.
+shortcutGuideDiagram.addEventListener('error', () => {
+  const fallback = shortcutGuideDiagram.dataset.fallback;
+  if (!fallback) return;
+  shortcutGuideDiagram.dataset.fallback = '';
+  shortcutGuideDiagram.src = fallback;
+});
 shortcutGuideToggle.addEventListener('click', () => setGuideExpanded(shortcutGuideToggle.getAttribute('aria-expanded') !== 'true'));
 // Boundary check between route geometry and guide data: warns during development if they drift apart.
 shortcutRoutes.forEach(r => {
@@ -2204,6 +2079,16 @@ const shortcutCurrent = document.querySelector('#shortcut-current');
 const shortcutStage = document.querySelector('#map-stage');
 const SHORTCUT_TYPES = new Set(['fast', 'easy']);
 const shortcutTypeLabel = type => t(`shortcut.type.${type}`);
+// Contract: shortcutRoutes[].walkSeconds = measured walking time from the main gate, in seconds.
+// Display text is always derived from it in the current language, so list and panel never disagree.
+function formatWalkTime(seconds) {
+  if (!Number.isFinite(seconds) || seconds <= 0) return '';
+  const min = Math.floor(seconds / 60), sec = Math.round(seconds % 60);
+  return sec ? t('shortcut.walkMinSec', { min, sec }) : t('shortcut.walkMin', { min });
+}
+shortcutRoutes.forEach(r => {
+  if (!(Number.isFinite(r.walkSeconds) && r.walkSeconds > 0)) console.warn(`[지름길 안내] ${r.id}: walkSeconds(소요 시간)가 없거나 올바르지 않아요.`);
+});
 // Shortcut walking pace: milliseconds per 1% of map distance. Larger = slower cat.
 const SHORTCUT_MS_PER_MAP_PERCENT = 130;
 let activeShortcut = null, shortcutFrame = 0, shortcutArrived = false;
@@ -2225,7 +2110,9 @@ function shortcutDestinationName(route) {
 function renderShortcutHeadline() {
   if (!activeShortcut) return;
   const name = shortcutDestinationName(activeShortcut);
-  shortcutCurrent.textContent = t('shortcut.current', { name, type: shortcutTypeLabel(activeShortcut.type) });
+  const walkTime = formatWalkTime(activeShortcut.walkSeconds);
+  const type = walkTime ? `${shortcutTypeLabel(activeShortcut.type)} · ${walkTime}` : shortcutTypeLabel(activeShortcut.type);
+  shortcutCurrent.textContent = t('shortcut.current', { name, type });
   shortcutStatus.textContent = shortcutArrived ? t('shortcut.arrived', { name }) : t('shortcut.walking');
   if (!shortcutNote.hidden) shortcutNote.textContent = t('shortcut.elevator');
 }
@@ -2296,7 +2183,9 @@ function renderShortcutList(type){
     const sub=document.createElement('small');sub.textContent=t('shortcut.destSub',{id:b.id,name:tr(b.name)});
     label.append(name,sub);
     const arrow=document.createElement('span');arrow.setAttribute('aria-hidden','true');arrow.textContent='›';
-    btn.append(label,arrow);
+    const walkTime=formatWalkTime(r.walkSeconds);
+    if(walkTime){const time=document.createElement('span');time.className='shortcut-time';time.textContent=walkTime;btn.append(label,time,arrow);}
+    else btn.append(label,arrow);
     btn.addEventListener('click',()=>playShortcut(r));
     shortcutList.appendChild(btn);
   });
