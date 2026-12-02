@@ -549,6 +549,38 @@ function setLanguage(lang, { persist = true } = {}) {
   languageListeners.forEach(listener => listener(currentLang));
 }
 
+// Localized images. Contract: a translated image keeps the Korean file name and sits in a subfolder named
+// after the language, next to the Korean file (floors/dasol_2f.webp -> floors/en/dasol_2f.webp).
+// LOCALIZED_IMAGE_LANGS lists, per image kind, the languages that have translated files.
+// Fallback chain when a file is missing: current language -> English (for non-Korean viewers) -> Korean.
+// Each missing file is tried once, so a partial set never leaves an empty box.
+const LOCALIZED_IMAGE_LANGS = { guide: new Set(['en', 'zh', 'ja']), floor: new Set(['en', 'zh', 'ja']) };
+const IMAGE_FALLBACK_LANG = 'en';
+function localizedPath(base, lang) {
+  const cut = base.lastIndexOf('/') + 1;
+  return `${base.slice(0, cut)}${lang}/${base.slice(cut)}`;
+}
+function setLocalizedImage(img, path, kind) {
+  const base = tr(path);
+  const langs = LOCALIZED_IMAGE_LANGS[kind];
+  const chain = [];
+  if (base && currentLang !== 'ko' && langs) {
+    if (langs.has(currentLang)) chain.push(localizedPath(base, currentLang));
+    if (currentLang !== IMAGE_FALLBACK_LANG && langs.has(IMAGE_FALLBACK_LANG)) chain.push(localizedPath(base, IMAGE_FALLBACK_LANG));
+  }
+  chain.push(base);
+  const [src, ...rest] = chain;
+  img.dataset.fallback = rest.join('|');
+  if (img.getAttribute('src') !== src) img.src = src;
+}
+function bindLocalizedFallback(img, onFinalError) {
+  img.addEventListener('error', () => {
+    const [next, ...rest] = (img.dataset.fallback || '').split('|').filter(Boolean);
+    if (next) { img.dataset.fallback = rest.join('|'); img.src = next; return; }
+    if (onFinalError) onFinalError();
+  });
+}
+
 // =====================================================================
 // 2. 건물 데이터
 // =====================================================================
@@ -913,7 +945,7 @@ function drawFloor() {
   resetZoom();
   if (path) {
     floorInfoCard.hidden = true;
-    floorImage.src = path;
+    setLocalizedImage(floorImage, path, 'floor');
     floorImage.alt = viewerLabel;
     floorImage.hidden = false;
     floorPlaceholder.hidden = true;
@@ -949,12 +981,13 @@ function showFacultyInfo(floor, departmentIds) {
   floorInfoCard.hidden = false;
 }
 
-floorImage.addEventListener('error', showPlaceholder);
+bindLocalizedFallback(floorImage, showPlaceholder);  // translated plan missing -> Korean plan -> placeholder
 upload.addEventListener('change', () => {
   const file = upload.files?.[0];
   if (!file || !file.type.startsWith('image/')) return;
   clearTempPreviewURLOnly();
   tempPreviewUrl = URL.createObjectURL(file);
+  floorImage.dataset.fallback = '';  // a user-picked preview has no Korean counterpart
   floorImage.src = tempPreviewUrl;
   floorImage.alt = t('upload.alt', { name: tr(selectedBuilding.name), floor: selectedFloor ? floorLabel(selectedFloor) : '', file: file.name });
   floorImage.hidden = false;
@@ -1751,16 +1784,6 @@ const shortcutRoutes = [
   }
 ];
 
-// Localized route diagrams. Contract: a translated diagram has the same file name as the Korean one,
-// placed in a subfolder named after the language (guide/en/l-fast-1.webp). For languages listed here the
-// translated file is tried first; if a file is missing, the Korean diagram is shown instead (see 'error' below).
-const GUIDE_DIAGRAM_LANGS = new Set(['en', 'zh', 'ja']);
-function localizedDiagram(path) {
-  const base = tr(path);
-  if (!GUIDE_DIAGRAM_LANGS.has(currentLang) || !base.includes('/shortcuts/guide/')) return base;
-  return base.replace('/shortcuts/guide/', `/shortcuts/guide/${currentLang}/`);
-}
-
 // Step guides shown while the cat walks a shortcut.
 // Contract: keyed by shortcutRoutes[].id. Each step becomes current when the cat reaches point index `from`
 // of that route; the first step starts at 0 and `from` values increase. `tip` appears on arrival.
@@ -1989,9 +2012,7 @@ function showGuideStep(i) {
   shortcutGuideCount.textContent = t('guide.count', { current: pad2(i + 1), total: pad2(total) });
   shortcutGuideTitle.textContent = tr(step.title);
   shortcutGuideDesc.textContent = tr(step.description);
-  const diagram = localizedDiagram(step.diagram), koreanDiagram = tr(step.diagram);
-  shortcutGuideDiagram.dataset.fallback = diagram !== koreanDiagram ? koreanDiagram : '';
-  if (shortcutGuideDiagram.getAttribute('src') !== diagram) shortcutGuideDiagram.src = diagram;
+  setLocalizedImage(shortcutGuideDiagram, step.diagram, 'guide');
   shortcutGuideDiagram.alt = t('guide.diagramAlt', { title: tr(step.title) });
   shortcutGuideSteps.querySelectorAll('button').forEach((b, n) => {
     b.classList.toggle('is-done', n <= guideReached);
@@ -2050,13 +2071,7 @@ function refreshGuideTexts() {
   shortcutGuideTipText.textContent = tr(activeGuide.tip);
   setGuideExpanded(shortcutGuideToggle.getAttribute('aria-expanded') === 'true');
 }
-// A missing translated diagram degrades to the Korean one (once), instead of leaving an empty box.
-shortcutGuideDiagram.addEventListener('error', () => {
-  const fallback = shortcutGuideDiagram.dataset.fallback;
-  if (!fallback) return;
-  shortcutGuideDiagram.dataset.fallback = '';
-  shortcutGuideDiagram.src = fallback;
-});
+bindLocalizedFallback(shortcutGuideDiagram);
 shortcutGuideToggle.addEventListener('click', () => setGuideExpanded(shortcutGuideToggle.getAttribute('aria-expanded') !== 'true'));
 // Boundary check between route geometry and guide data: warns during development if they drift apart.
 shortcutRoutes.forEach(r => {
