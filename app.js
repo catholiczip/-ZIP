@@ -519,17 +519,30 @@ function applyStaticTranslations(root = document) {
   });
 }
 
-// Priority: ?lang= in the URL → saved choice → browser language → ko.
-function detectInitialLang() {
-  const fromUrl = new URLSearchParams(location.search).get('lang');
-  if (SUPPORTED_LANGS.includes(fromUrl)) return fromUrl;
-  try {
-    const saved = localStorage.getItem(LANG_STORAGE_KEY);
-    if (SUPPORTED_LANGS.includes(saved)) return saved;
-  } catch {}
-  const browser = (navigator.languages || [navigator.language || '']).map(l => String(l).slice(0, 2).toLowerCase());
-  return browser.find(l => SUPPORTED_LANGS.includes(l)) || 'ko';
+// Language sources. ?lang= and a saved choice are explicit; the browser language is only a guess.
+function langFromUrl() {
+  const lang = new URLSearchParams(location.search).get('lang');
+  return SUPPORTED_LANGS.includes(lang) ? lang : null;
 }
+function savedLang() {
+  try {
+    const lang = localStorage.getItem(LANG_STORAGE_KEY);
+    return SUPPORTED_LANGS.includes(lang) ? lang : null;
+  } catch { return null; }
+}
+function browserLang() {
+  const browser = (navigator.languages || [navigator.language || '']).map(l => String(l).slice(0, 2).toLowerCase());
+  return browser.find(l => SUPPORTED_LANGS.includes(l)) || null;
+}
+// Priority: ?lang= in the URL → saved choice → browser language → ko.
+function detectInitialLang() { return langFromUrl() || savedLang() || browserLang() || 'ko'; }
+// The first-visit language gate is needed only when no explicit source exists.
+function hasExplicitLang() { return Boolean(langFromUrl() || savedLang()); }
+
+// Contract: resolves once the visitor's language is settled (explicit source, or the language gate closed).
+// Anything that must run in the chosen language on first visit (the onboarding tour) waits on this.
+let resolveLanguageSettled;
+const languageSettled = new Promise(resolve => { resolveLanguageSettled = resolve; });
 function syncLangParam(lang) {
   const url = new URL(location.href);
   if (!url.searchParams.has('lang')) return;
@@ -2349,7 +2362,9 @@ onLanguageChange(() => {
   // The tour locks the header, so this only guards against programmatic language changes mid-tour.
   onLanguageChange(()=>{if(index>=0){renderTourTexts();schedulePosition();}});
   function autoStart(){let seen=false;try{seen=localStorage.getItem(key)==='true';}catch{}if(!seen)start();}
-  if(document.readyState==='complete')autoStart();else window.addEventListener('load',autoStart,{once:true});
+  // First visit: language gate → tour. The tour waits for both the page images and a settled language.
+  const pageLoaded=document.readyState==='complete'?Promise.resolve():new Promise(r=>window.addEventListener('load',r,{once:true}));
+  Promise.all([pageLoaded,languageSettled]).then(autoStart);
 })();
 
 // =====================================================================
@@ -2357,3 +2372,26 @@ onLanguageChange(() => {
 // =====================================================================
 document.querySelector('#lang-select').addEventListener('change', event => setLanguage(event.target.value));
 setLanguage(detectInitialLang(), { persist: false });
+
+// =====================================================================
+// 8. 첫 방문 언어 선택 — shown only without an explicit language; the choice goes through setLanguage.
+// =====================================================================
+(() => {
+  const gate = document.querySelector('#lang-gate');
+  if (!gate) { resolveLanguageSettled(currentLang); return; }
+  const options = [...gate.querySelectorAll('button[value]')];
+  // Boundary check: the gate's buttons and SUPPORTED_LANGS must list the same languages.
+  const values = options.map(b => b.value);
+  if (values.length !== SUPPORTED_LANGS.length || !SUPPORTED_LANGS.every(lang => values.includes(lang)))
+    console.warn('[언어 선택] 선택 버튼과 SUPPORTED_LANGS가 일치하지 않아요.');
+  if (hasExplicitLang()) { resolveLanguageSettled(currentLang); return; }
+  gate.addEventListener('close', () => {
+    // A button closes the form with its value; Escape closes with none, which keeps the suggested language.
+    setLanguage(SUPPORTED_LANGS.includes(gate.returnValue) ? gate.returnValue : currentLang);
+    resolveLanguageSettled(currentLang);
+  }, { once: true });
+  // The browser-language guess is only highlighted, never applied as a choice.
+  options.forEach(b => b.classList.toggle('is-suggested', b.value === currentLang));
+  gate.showModal();
+  options.find(b => b.value === currentLang)?.focus();
+})();
