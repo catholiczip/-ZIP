@@ -300,3 +300,23 @@ html:lang(ja){font-family:'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic
 /* keep-all prevents breaks inside CJK runs, which have no spaces; restore normal breaking for zh/ja.
    Must stay at the end of the file so it overrides the keep-all rules above at equal specificity. */
 html:lang(zh) *,html:lang(ja) *{word-break:normal}
+
+/* ===== First-visit language gate ===== */
+/* Shown before the onboarding tour; reuses the dialog backdrop and theme colors. */
+.lang-gate{width:min(440px,calc(100vw - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;border:0;padding:0;border-radius:24px;box-shadow:0 30px 100px #071d4c6b;color:#18243e}
+.lang-gate::backdrop{background:#061b3fac;backdrop-filter:blur(3px)}
+.lang-gate-card{display:grid;justify-items:center;gap:6px;padding:26px 24px 24px;text-align:center;line-height:normal}
+.lang-gate-cat{display:block;width:104px;height:auto}
+.lang-gate-kicker{font-size:10px;font-weight:800;letter-spacing:1.45px;color:#7990bb}
+.lang-gate h2{display:grid;gap:3px;margin:6px 0 16px;font-size:16px;font-weight:800;line-height:1.4;letter-spacing:-.3px;color:#18243e}
+.lang-gate-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+.lang-gate-options button{display:grid;gap:3px;padding:15px 10px;border:1px solid #dbe7fb;border-radius:14px;background:#f6f9ff;color:#084bd1;transition:background .16s,border-color .16s}
+.lang-gate-options button strong{font-size:17px}
+.lang-gate-options button small{font-size:11px;font-weight:600;color:#72809a}
+.lang-gate-options button:hover{background:#eaf2ff;border-color:#9fbdf5}
+.lang-gate-options button.is-suggested{border-color:#084bd1;box-shadow:inset 0 0 0 1px #084bd1}
+/* The page language is still undecided here, so each label picks its own CJK face. */
+.lang-gate :lang(zh){font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',Pretendard,system-ui,sans-serif}
+.lang-gate :lang(ja){font-family:'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Meiryo','Noto Sans JP',Pretendard,system-ui,sans-serif}
+@media(max-width:540px){.lang-gate{border-radius:18px}.lang-gate-card{padding:20px 16px 18px}.lang-gate-cat{width:84px}.lang-gate-options{gap:8px}.lang-gate-options button{padding:13px 8px}.lang-gate-options button strong{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.lang-gate-options button{transition:none}}
