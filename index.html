@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#084bd1" />
   <meta name="description" data-i18n-content="meta.description" content="가톨릭대학교 캠퍼스 안내 지도. 지도에서 건물을 선택하고 층별 도면을 확인하세요." />
   <title data-i18n="meta.title">가대 ZIP | 캠퍼스 안내</title>
-  <link rel="stylesheet" href="./styles.css?v=13" />
-<script src="./app.js?v=17" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=14" />
+<script src="./app.js?v=18" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -99,6 +99,20 @@
   <dialog id="shortcut-dialog" class="building-dialog shortcut-dialog" aria-labelledby="shortcut-title">
     <div class="dialog-topbar"><div class="dialog-title-group"><span class="dialog-eyebrow">CAMPUS SHORTCUT</span><h2 id="shortcut-title">캠퍼스 지름길 안내</h2><p data-i18n="shortcut.dialogStart">출발지: 학교 정문 → 목적지를 선택해 주세요!</p></div><button class="close-btn" id="shortcut-close" type="button" aria-label="닫기" data-i18n-aria-label="dialog.close">×</button></div>
     <div class="dialog-content" id="shortcut-list"></div>
+  </dialog>
+  <!-- First-visit language gate: labels are fixed in each language's own script, so no data-i18n here. -->
+  <dialog id="lang-gate" class="lang-gate" aria-labelledby="lang-gate-title">
+    <form method="dialog" class="lang-gate-card">
+      <img class="lang-gate-cat" src="./assets/campus-cat_left.png" alt="" draggable="false" />
+      <span class="lang-gate-kicker">가대 ZIP · CAMPUS GUIDE</span>
+      <h2 id="lang-gate-title"><span lang="ko">언어를 선택해 주세요</span><span lang="en">Choose your language</span><span lang="zh-CN">请选择语言</span><span lang="ja">言語を選択してください</span></h2>
+      <div class="lang-gate-options">
+        <button type="submit" value="ko" lang="ko"><strong>한국어</strong><small lang="en">Korean</small></button>
+        <button type="submit" value="en" lang="en"><strong>English</strong><small>English</small></button>
+        <button type="submit" value="zh" lang="zh-CN"><strong>中文</strong><small lang="en">Chinese</small></button>
+        <button type="submit" value="ja" lang="ja"><strong>日本語</strong><small lang="en">Japanese</small></button>
+      </div>
+    </form>
   </dialog>
   <div id="campus-tour" class="campus-tour" role="dialog" aria-modal="true" aria-labelledby="tour-title" aria-describedby="tour-description" hidden>
     <div id="tour-spotlight" class="tour-spotlight" aria-hidden="true"></div>
